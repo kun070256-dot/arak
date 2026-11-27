@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="บทเรียนวิทยาการคำนวณ ม.1–ม.3 พร้อมตัวอย่างโต้ตอบเรื่อง Python ตรรกะ ฟังก์ชัน ลิสต์ เลขฐานสอง และ IoT">
+  <title>วิทยาการคำนวณ ม.1–ม.3 | เรียนรู้ผ่านตัวอย่าง</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b3a;
+      --muted: #607583;
+      --paper: #fff;
+      --canvas: #f7f7f2;
+      --line: #dce5e4;
+      --navy: #123b50;
+      --teal: #087e78;
+      --mint: #e4f5ef;
+      --yellow: #f1bd4b;
+      --coral: #e87961;
+      --code: #10232e;
+      --shadow: 0 16px 42px rgba(27, 55, 62, .08);
+      --page: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 16px/1.75 "Segoe UI", Tahoma, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    code, pre, .mono { font-family: Consolas, "Courier New", monospace; }
+    code { color: #075e59; }
+    .wrap { width: min(var(--page), calc(100% - 44px)); margin-inline: auto; }
+    .skip-link {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 20;
+      padding: 8px 14px;
+      transform: translateY(-160%);
+      border-radius: 6px;
+      background: white;
+      color: var(--navy);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .topbar {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgba(18, 59, 80, .1);
+      background: rgba(247, 247, 242, .94);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--navy); font-weight: 800; }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px 12px 12px 4px;
+      background: var(--teal);
+      color: white;
+      font-size: 15px;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; color: #4a6370; font-size: 13px; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--teal); }
+    .nav-cta { padding: 8px 13px; border-radius: 7px; background: var(--navy); color: white !important; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 82px 0 76px;
+      background:
+        radial-gradient(ellipse at 87% 3%, rgba(241, 189, 75, .3), transparent 25%),
+        radial-gradient(ellipse at 73% 80%, rgba(8, 126, 120, .25), transparent 35%),
+        #123b50;
+      color: white;
+    }
+    .hero::after {
+      content: "0 1 0 1";
+      position: absolute;
+      right: -25px;
+      bottom: -88px;
+      color: rgba(255,255,255,.045);
+      font: 900 clamp(100px, 20vw, 230px)/1 Consolas, monospace;
+      letter-spacing: -.12em;
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .eyebrow { color: #9de0ce; font-size: 12px; font-weight: 800; letter-spacing: .13em; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 { max-width: 760px; margin: 14px 0 16px; font-size: clamp(38px, 7vw, 72px); line-height: 1.12; letter-spacing: -.045em; }
+    .hero h1 span { color: #f1bd4b; }
+    .hero-copy { max-width: 650px; margin-bottom: 27px; color: #d2e0e2; font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .button {
+      min-height: 43px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: var(--teal);
+      color: white;
+      font-size: 14px;
+      font-weight: 750;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-1px); background: #066a65; }
+    .button-light { border-color: rgba(255,255,255,.35); background: transparent; }
+    .button-light:hover { background: rgba(255,255,255,.1); }
+    .button-small { min-height: 37px; padding: 6px 12px; font-size: 13px; }
+    .hero-note { margin: 21px 0 0; color: #b7cdcf; font-size: 12px; }
+    .jumpbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: -22px;
+      position: relative;
+      z-index: 2;
+    }
+    .jumpbar a {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: white;
+      box-shadow: 0 5px 16px rgba(27,55,62,.05);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .jumpbar a:hover { border-color: #9ccbc5; color: var(--teal); }
+    main { padding-bottom: 70px; }
+    .section { padding-top: 82px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
+    .section-heading h2 { margin: 4px 0 0; color: var(--navy); font-size: clamp(28px, 4vw, 42px); line-height: 1.2; letter-spacing: -.035em; }
+    .section-heading p { max-width: 470px; margin: 0; color: var(--muted); font-size: 14px; }
+    .section-kicker { color: var(--teal); font-size: 11px; font-weight: 850; letter-spacing: .14em; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .card, .lesson, .lab, .note-card {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .card { padding: 22px; }
+    .card h3, .lesson h3, .lab h3 { margin-bottom: 8px; color: var(--navy); font-size: 18px; line-height: 1.4; }
+    .card p:last-child, .lesson p:last-child { margin-bottom: 0; }
+    .card p, .lesson p, .note-card p { color: #4f6571; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .number { width: 29px; height: 29px; display: inline-grid; place-items: center; border-radius: 9px; background: var(--mint); color: var(--teal); }
+    .lesson { padding: 22px; }
+    .lesson + .lesson { margin-top: 16px; }
+    .lesson h3 { font-size: 20px; }
+    .lesson h4 { margin: 20px 0 7px; color: #25495a; font-size: 15px; }
+    .lesson ul, .lesson ol { padding-left: 22px; color: #4f6571; }
+    .lesson li + li { margin-top: 5px; }
+    .callout {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-left: 4px solid var(--yellow);
+      border-radius: 4px 9px 9px 4px;
+      background: #fff8e6;
+      color: #5a4b2b;
+      font-size: 14px;
+    }
+    .callout strong { color: #3a3940; }
+    .mini-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .flow-item { padding: 13px; border-radius: 9px; background: #f0f7f5; color: #315564; text-align: center; font-size: 13px; font-weight: 750; }
+    .flow-item span { display: block; color: var(--teal); font-size: 11px; font-weight: 650; }
+    .flow-builder { margin-top: 19px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #f7faf9; }
+    .flow-builder h4 { margin: 0 0 5px; color: var(--navy); font-size: 16px; }
+    .flow-builder-intro { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+    .flow-controls { display: grid; grid-template-columns: minmax(150px, .75fr) minmax(180px, 1.4fr) auto; align-items: end; gap: 9px; }
+    .flow-preset { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+    .flow-preset .button { border: 1px solid var(--line); background: white; color: var(--navy); }
+    .flow-preset .button:hover { border-color: #9ccbc5; background: var(--mint); }
+    .flow-workspace { display: grid; grid-template-columns: minmax(220px, .8fr) minmax(0, 1.2fr); gap: 14px; margin-top: 16px; }
+    .flow-step-list, .flow-canvas { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    .flow-panel-title { margin: 0 0 10px; color: #345160; font-size: 12px; font-weight: 850; letter-spacing: .04em; }
+    .flow-step-list { display: grid; align-content: start; gap: 7px; }
+    .flow-step-row { display: flex; align-items: center; gap: 6px; padding: 7px; border: 1px solid #e8eeee; border-radius: 8px; background: #fbfcfb; }
+    .flow-step-name { min-width: 0; flex: 1; color: #31515e; font-size: 12px; overflow-wrap: anywhere; }
+    .flow-step-name strong { color: var(--teal); }
+    .flow-step-row button { width: 30px; height: 30px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 6px; background: white; color: var(--navy); }
+    .flow-step-row button:disabled { cursor: not-allowed; opacity: .4; }
+    .flow-step-row .flow-delete { color: #a84335; }
+    .flow-node {
+      width: min(100%, 290px);
+      min-height: 44px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 8px 13px;
+      border: 2px solid #b9d8d0;
+      background: #eef8f3;
+      color: #234b58;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+    }
+    .flow-node.terminal { width: 138px; min-height: 38px; border-color: #087e78; border-radius: 999px; background: #087e78; color: white; }
+    .flow-node.input-output { border-color: #92b8ce; background: #eef7fb; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+    .flow-node.process { border-radius: 5px; }
+    .flow-node.decision { width: min(100%, 230px); min-height: 64px; border-color: #e4ba60; background: #fff7df; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+    .flow-connector { width: 2px; height: 21px; position: relative; background: #8da7aa; }
+    .flow-connector::after { content: ""; position: absolute; bottom: 0; left: -4px; width: 7px; height: 7px; transform: rotate(45deg); border-right: 2px solid #8da7aa; border-bottom: 2px solid #8da7aa; }
+    .flow-connector-label { margin: -2px 0 2px; color: #71858c; font-size: 10px; font-weight: 750; }
+    .flow-preview { min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 8px 4px; }
+    .flow-empty { margin: auto; color: var(--muted); font-size: 13px; text-align: center; }
+    .flow-help { margin: 11px 0 0; color: var(--muted); font-size: 11px; }
+    .case-file { margin-top: 11px; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+    .case-file summary { padding: 12px 14px; color: var(--navy); cursor: pointer; font-size: 14px; font-weight: 800; }
+    .case-file summary::marker { color: var(--teal); }
+    .case-content { padding: 0 15px 15px; color: #4f6571; font-size: 14px; }
+    .case-content p:last-child, .case-content ul:last-child, .case-content table:last-child { margin-bottom: 0; }
+    .case-content h4 { margin: 13px 0 6px; color: #25495a; font-size: 14px; }
+    .case-content ul, .case-content ol { padding-left: 21px; }
+    .case-label { display: inline-block; margin: 0 0 5px; color: var(--teal); font-size: 10px; font-weight: 850; letter-spacing: .1em; }
+    .trace-table th, .trace-table td { padding: 7px 9px; font-size: 12px; }
+    .case-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .binary-search-track { position: relative; height: 24px; margin: 18px 4px 11px; border-radius: 99px; background: #e6eeee; }
+    .binary-search-range { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; border-radius: inherit; background: #bce7d7; transition: left .2s ease, width .2s ease; }
+    .binary-search-guess { width: 16px; height: 16px; position: absolute; top: 4px; left: 50%; transform: translateX(-50%); border: 3px solid white; border-radius: 50%; background: var(--teal); box-shadow: 0 1px 5px rgba(0,0,0,.2); transition: left .2s ease; }
+    .binary-search-meta { display: flex; justify-content: space-between; color: var(--muted); font: 11px Consolas, monospace; }
+    .case-callout { margin: 10px 0; padding: 11px 13px; border-radius: 8px; background: #f0f7f5; color: #315564; }
+    .table-wrap { overflow-x: auto; margin: 13px 0; border: 1px solid var(--line); border-radius: 9px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #edf5f2; color: #234b58; font-weight: 800; }
+    tr:last-child td { border-bottom: 0; }
+    .code-card { overflow: hidden; margin: 13px 0; border-radius: 10px; background: var(--code); color: #d7eee7; }
+    .code-label { display: flex; justify-content: space-between; padding: 8px 13px; border-bottom: 1px solid rgba(255,255,255,.1); color: #a7c7c1; font-size: 11px; font-weight: 750; letter-spacing: .05em; }
+    pre { overflow-x: auto; margin: 0; padding: 15px; color: #d7eee7; font-size: 13px; line-height: 1.7; tab-size: 4; }
+    .lab {
+      padding: 21px;
+      border-top: 3px solid var(--teal);
+      box-shadow: 0 12px 32px rgba(27,55,62,.07);
+    }
+    .lab p { margin-bottom: 13px; color: var(--muted); font-size: 13px; }
+    .lab-label { display: block; margin: 11px 0 5px; color: #345160; font-size: 12px; font-weight: 750; }
+    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: 9px; }
+    .controls > label { flex: 1 1 110px; }
+    input[type="number"], input[type="text"], select {
+      width: 100%;
+      min-height: 41px;
+      padding: 7px 10px;
+      border: 1px solid #cbd9d9;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+    }
+    input:focus, select:focus, button:focus-visible, a:focus-visible {
+      outline: 3px solid rgba(8,126,120,.25);
+      outline-offset: 2px;
+      border-color: var(--teal);
+    }
+    input[type="range"] { width: 100%; accent-color: var(--teal); }
+    .output {
+      min-height: 43px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid #cce5dd;
+      border-radius: 8px;
+      background: #eff9f5;
+      color: #155649;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    .output.error { border-color: #efc5bb; background: #fff3ef; color: #853b2b; }
+    .output strong { color: #123b50; }
+    .inline-code { padding: 2px 6px; border-radius: 5px; background: #edf5f2; color: #075e59; }
+    .binary-digits { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0; }
+    .bit-chip { min-width: 50px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 7px; background: white; text-align: center; }
+    .bit-chip b { display: block; color: var(--teal); font: 750 16px Consolas, monospace; }
+    .bit-chip small { color: var(--muted); font-size: 10px; }
+    .truth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 12px; }
+    .truth-choice { min-height: 39px; border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--ink); }
+    .truth-choice[aria-pressed="true"] { border-color: var(--teal); background: var(--mint); color: #075e59; font-weight: 800; }
+    .truth-output { margin-top: 12px; padding: 13px; border-radius: 8px; background: #f2f6f7; color: var(--navy); }
+    .truth-output strong { font: 850 18px Consolas, monospace; }
+    .list-display { display: flex; flex-wrap: wrap; gap: 7px; margin: 11px 0; }
+    .list-item { padding: 6px 10px; border: 1px solid #cce5dd; border-radius: 7px; background: #eff9f5; color: #155649; font-family: Consolas, monospace; }
+    .list-item small { margin-left: 5px; color: #81949c; font-size: 10px; }
+    .range-result { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .range-result span { padding: 6px 10px; border-radius: 7px; background: #eaf3f6; color: #214e62; font: 750 14px Consolas, monospace; }
+    .stepper { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+    .stepper button { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: white; color: var(--navy); font-size: 20px; }
+    .step-trace { flex: 1; color: var(--muted); text-align: center; font-size: 13px; }
+    .iot-gauge { height: 12px; overflow: hidden; margin: 8px 0 13px; border-radius: 99px; background: #e7eeee; }
+    .iot-gauge span { height: 100%; display: block; border-radius: inherit; background: linear-gradient(90deg, #e87961, #f1bd4b, #087e78); transition: width .2s ease; }
+    .status-pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 99px; background: #e4f5ef; color: #126049; font-size: 12px; font-weight: 800; }
+    .status-pill.off { background: #fff0e9; color: #994b34; }
+    .design-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .design-tabs button { padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; background: white; color: #345160; font-size: 12px; font-weight: 750; }
+    .design-tabs button[aria-selected="true"] { border-color: var(--teal); background: var(--teal); color: white; }
+    .design-detail { min-height: 114px; padding: 16px; border-radius: 9px; background: #f0f7f5; }
+    .design-detail h4 { margin: 0 0 5px; color: var(--navy); }
+    .design-detail p { margin: 0; color: #4f6571; }
+    .bar-chart { display: grid; gap: 7px; margin-top: 13px; }
+    .bar-row { display: grid; grid-template-columns: 90px 1fr 38px; align-items: center; gap: 8px; color: #4f6571; font-size: 12px; }
+    .bar-track { height: 13px; overflow: hidden; border-radius: 99px; background: #edf1f0; }
+    .bar-fill { height: 100%; border-radius: inherit; background: var(--teal); transition: width .25s ease; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+    .pill { padding: 5px 9px; border-radius: 99px; background: #eef4f4; color: #405c68; font-size: 12px; }
+    .footer { padding: 25px 0; background: #123b50; color: #d2e0e2; font-size: 12px; text-align: center; }
+    .footer p { margin: 0; }
+    @media (max-width: 820px) {
+      .nav-links { gap: 11px; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-heading { align-items: start; flex-direction: column; gap: 9px; }
+      .flow-workspace { grid-template-columns: 1fr; }
+      .case-columns { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 28px); }
+      .nav { min-height: 62px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .brand { font-size: 13px; }
+      .hero { padding: 62px 0 61px; }
+      .hero-copy { font-size: 15px; }
+      .section { padding-top: 58px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .lesson, .card, .lab { padding: 17px; }
+      .mini-flow { grid-template-columns: 1fr; }
+      .jumpbar { gap: 7px; }
+      .jumpbar a { padding: 7px 11px; font-size: 12px; }
+      .flow-controls { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังบทเรียน</a>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="เมนูหลัก">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>ห้องเรียนวิทยาการคำนวณ</span>
+      </a>
+      <div class="nav-links">
+        <a href="#python">Python</a>
+        <a href="#binary">เลขฐานสอง</a>
+        <a href="#m3">เนื้อหา ม.3</a>
+        <a href="#guided-cases">โจทย์ตัวอย่าง</a>
+        <a class="nav-cta" href="#labs">ลองตัวอย่าง</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner wrap">
+      <div class="eyebrow">COMPUTING SCIENCE · ม.1–ม.3</div>
+      <h1>เข้าใจเทคโนโลยี<br>ด้วยการ <span>ลองทำจริง</span></h1>
+      <p class="hero-copy">เรียนรู้ตั้งแต่การคิดเป็นขั้นตอน ไปจนถึง Python ตรรกะ ฟังก์ชัน ลิสต์ เลขฐานสอง แอป IoT และข้อมูล อธิบายแบบค่อยเป็นค่อยไป พร้อมพื้นที่ทดลองที่เปลี่ยนค่าแล้วเห็นผลทันที</p>
+      <div class="hero-actions">
+        <a class="button" href="#python">เริ่มจาก Python <span aria-hidden="true">↓</span></a>
+        <a class="button button-light" href="#m3">ไปเนื้อหา ม.3</a>
+      </div>
+      <p class="hero-note">หน้านี้เป็นบทเรียนและเครื่องมือทดลอง ไม่มีแบบทดสอบหรือการให้คะแนน</p>
+    </div>
+  </section>
+
+  <div class="jumpbar wrap" aria-label="ทางลัดบทเรียน">
+    <a href="#thinking">คิดเป็นระบบ</a>
+    <a href="#python">Python</a>
+    <a href="#logic">ตรรกะ</a>
+    <a href="#functions">ฟังก์ชัน</a>
+    <a href="#lists">ลิสต์</a>
+    <a href="#binary">เลขฐานสอง</a>
+    <a href="#m3">ม.3 ทั้งหมด</a>
+    <a href="#guided-cases">โจทย์ชวนคิด</a>
+  </div>
+
+  <main class="wrap" id="main">
+    <section class="section" id="thinking">
+      <div class="section-heading">
+        <div><div class="section-kicker">01 · คิดอย่างเป็นระบบ</div><h2>ก่อนเขียนโปรแกรม<br>ต้องเข้าใจปัญหา</h2></div>
+        <p>คอมพิวเตอร์ทำตามคำสั่ง ไม่ได้เดาเจตนาเรา การแก้ปัญหาจึงเริ่มจากแยกเรื่องยากให้เป็นขั้นเล็ก ๆ และสั่งงานให้ชัด</p>
+      </div>
+      <div class="grid-2">
+        <article class="lesson">
+          <span class="tag"><span class="number">1</span> แนวคิดเชิงคำนวณ</span>
+          <h3>4 วิธีคิดที่ใช้แก้ปัญหา</h3>
+          <ol>
+            <li><strong>แยกย่อยปัญหา (Decomposition)</strong> — แบ่งงานใหญ่เป็นงานเล็ก เช่น จัดงานกีฬาแยกเป็นฝ่ายสถานที่ ตารางแข่ง และพยาบาล</li>
+            <li><strong>หารูปแบบ (Pattern Recognition)</strong> — มองหาสิ่งที่เหมือนหรือเกิดซ้ำ เพื่อใช้วิธีเดิมกับสถานการณ์คล้ายกัน</li>
+            <li><strong>นามธรรม (Abstraction)</strong> — เลือกเก็บข้อมูลสำคัญ ตัดสิ่งที่ไม่เกี่ยว เช่น แผนที่บอกทางไม่จำเป็นต้องวาดต้นไม้ทุกต้น</li>
+            <li><strong>ออกแบบอัลกอริทึม (Algorithm)</strong> — เรียงขั้นตอนแก้ปัญหาให้ชัดเจนและมีจุดสิ้นสุด</li>
+          </ol>
+          <div class="callout"><strong>จำเป็นภาพ:</strong> แบ่งงาน → หาสิ่งซ้ำ → เหลือสาระสำคัญ → เขียนขั้นตอน</div>
+        </article>
+        <article class="lesson">
+          <span class="tag"><span class="number">2</span> อัลกอริทึมและผังงาน</span>
+          <h3>มี 3 โครงสร้างหลัก</h3>
+          <div class="mini-flow">
+            <div class="flow-item">ลำดับ<span>ทำทีละขั้น</span></div>
+            <div class="flow-item">ทางเลือก<span>ถ้า… มิฉะนั้น…</span></div>
+            <div class="flow-item">ทำซ้ำ<span>วนจนเงื่อนไขเปลี่ยน</span></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>สัญลักษณ์</th><th>ใช้แทน</th></tr></thead>
+              <tbody>
+                <tr><td>วงรี</td><td>เริ่มต้นหรือสิ้นสุด</td></tr>
+                <tr><td>สี่เหลี่ยมผืนผ้า</td><td>คำนวณหรือกำหนดค่า</td></tr>
+                <tr><td>สี่เหลี่ยมด้านขนาน</td><td>รับข้อมูลหรือแสดงผล</td></tr>
+                <tr><td>สี่เหลี่ยมขนมเปียกปูน</td><td>ตัดสินใจตามเงื่อนไข</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>ตัวแปรเหมือนกล่องเก็บค่า เช่น <code>คะแนน ← 10</code> คือเอาเลข 10 ใส่ในกล่องชื่อคะแนน เมื่อกำหนดค่าใหม่ ค่าเก่าจะถูกแทนที่</p>
+        </article>
+      </div>
+      <article class="lesson" style="margin-top:16px">
+        <span class="tag"><span class="number">3</span> พื้นที่ลองสร้างผังงาน</span>
+        <h3>จัดขั้นตอน แล้วดูผังงานที่ประกอบขึ้น</h3>
+        <p>เลือกชนิดขั้นตอน ตั้งชื่อให้อ่านเข้าใจ แล้วเพิ่มเข้าผังงานได้เลย ใช้ปุ่มลูกศรเรียงลำดับ ลบขั้นตอนที่ไม่ต้องการ หรือเลือกตัวอย่างสำเร็จรูปเพื่อดูแนวคิด</p>
+        <div class="flow-builder">
+          <h4>เพิ่มขั้นตอน</h4>
+          <p class="flow-builder-intro">จุดเริ่มต้นและสิ้นสุดมีให้แล้ว ลองเพิ่มข้อมูลเข้า การประมวลผล การตัดสินใจ หรือการแสดงผล</p>
+          <div class="flow-controls">
+            <label>
+              <span class="lab-label">ชนิดสัญลักษณ์</span>
+              <select id="flow-type">
+                <option value="input">รับข้อมูลเข้า</option>
+                <option value="process">ประมวลผล / กำหนดค่า</option>
+                <option value="decision">ตัดสินใจ / ตรวจเงื่อนไข</option>
+                <option value="output">แสดงผล</option>
+              </select>
+            </label>
+            <label>
+              <span class="lab-label">ข้อความในสัญลักษณ์</span>
+              <input id="flow-label" type="text" maxlength="48" placeholder="เช่น รับคะแนน หรือคำนวณค่าเฉลี่ย">
+            </label>
+            <button class="button button-small" id="flow-add" type="button">เพิ่มขั้นตอน</button>
+          </div>
+          <div class="flow-preset">
+            <button class="button button-small" type="button" data-flow-preset="pass">ใส่ตัวอย่าง: ตรวจสอบคะแนน</button>
+            <button class="button button-small" type="button" data-flow-preset="area">ใส่ตัวอย่าง: หาพื้นที่</button>
+            <button class="button button-small" type="button" data-flow-preset="clear">เริ่มผังงานใหม่</button>
+          </div>
+          <div class="flow-workspace">
+            <div class="flow-step-list" id="flow-step-list" aria-label="รายการขั้นตอนในผังงาน"></div>
+            <div class="flow-canvas">
+              <p class="flow-panel-title">ตัวอย่างผังงาน</p>
+              <div class="flow-preview" id="flow-preview" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="flow-help">สัญลักษณ์: วงรี = เริ่ม/จบ · ด้านขนาน = รับเข้า/แสดงผล · สี่เหลี่ยม = ประมวลผล · ข้าวหลามตัด = ตัดสินใจ</p>
+        </div>
+      </article>
+      <div class="grid-3" style="margin-top:16px">
+        <article class="card"><span class="tag">ข้อมูลดิบ</span><h3>Data</h3><p>ข้อเท็จจริงที่ยังไม่สรุป เช่น คะแนนของนักเรียนแต่ละคน</p></article>
+        <article class="card"><span class="tag">ผ่านการประมวลผล</span><h3>Information</h3><p>ข้อมูลที่จัดการแล้วและช่วยตัดสินใจได้ เช่น คะแนนเฉลี่ยของห้อง</p></article>
+        <article class="card"><span class="tag">แหล่งข้อมูล</span><h3>ปฐมภูมิ / ทุติยภูมิ</h3><p>ปฐมภูมิคือเราเก็บเอง เช่น สัมภาษณ์; ทุติยภูมิคือมีผู้เก็บไว้แล้ว เช่น รายงานหรือสถิติ</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="python">
+      <div class="section-heading">
+        <div><div class="section-kicker">02 · เขียนโปรแกรม</div><h2>Python ทีละชิ้น<br>แล้วค่อยประกอบเป็นโปรแกรม</h2></div>
+        <p>อ่านโค้ดจากบนลงล่าง สังเกตชนิดของข้อมูล ค่าตัวแปร และการเยื้องบรรทัด เพราะสิ่งเหล่านี้มีผลต่อคำตอบ</p>
+      </div>
+      <article class="lesson">
+        <span class="tag"><span class="number">A</span> ตัวแปรและชนิดข้อมูล</span>
+        <h3>ตัวแปรคือกล่องที่มีชื่อ</h3>
+        <p>เราเก็บค่าไว้ในตัวแปรแล้วหยิบมาใช้หรือเปลี่ยนได้ เครื่องหมาย <code>=</code> ใน Python คือ “กำหนดค่า” ไม่ใช่เครื่องหมายเท่ากับในคณิตศาสตร์</p>
+        <div class="code-card"><div class="code-label"><span>PYTHON</span><span>ชนิดข้อมูล</span></div><pre><code>name = "Mali"       # str: ข้อความ
+score = 85          # int: จำนวนเต็ม
+temperature = 28.5  # float: ทศนิยม
+is_ready = True     # bool: จริงหรือเท็จ
+
+print(name, score)</code></pre></div>
+        <div class="table-wrap"><table><thead><tr><th>ชนิด</th><th>เก็บอะไร</th><th>ตัวอย่าง</th></tr></thead><tbody>
+          <tr><td><code>int</code></td><td>จำนวนเต็ม</td><td><code>12</code>, <code>-3</code></td></tr>
+          <tr><td><code>float</code></td><td>จำนวนทศนิยม</td><td><code>3.14</code></td></tr>
+          <tr><td><code>str</code></td><td>ข้อความในเครื่องหมายคำพูด</td><td><code>"สวัสดี"</code>, <code>"12"</code></td></tr>
+          <tr><td><code>bool</code></td><td>ค่าความจริง</td><td><code>True</code>, <code>False</code></td></tr>
+        </tbody></table></div>
+        <div class="callout"><strong>ข้อความ "5" ไม่ใช่เลข 5:</strong> <code>"5" + "3"</code> ได้ <code>"53"</code> เพราะต่อข้อความ ส่วน <code>5 + 3</code> ได้ <code>8</code> เพราะบวกตัวเลข.</div>
+        <p>คำสั่ง <code>input()</code> รับข้อความเสมอ ถ้าจะคำนวณให้แปลงชนิด เช่น <code>age = int(input("อายุ: "))</code> หรือใช้ <code>float(...)</code> เพื่อรับทศนิยม</p>
+      </article>
+
+      <div class="grid-2" style="margin-top:16px">
+        <article class="lesson">
+          <span class="tag"><span class="number">B</span> คณิตศาสตร์ในโค้ด</span>
+          <h3>เครื่องหมายที่ควรรู้</h3>
+          <div class="table-wrap"><table><thead><tr><th>โค้ด</th><th>ความหมาย</th><th>ตัวอย่าง</th></tr></thead><tbody>
+            <tr><td><code>+</code>, <code>-</code>, <code>*</code></td><td>บวก ลบ คูณ</td><td><code>4 * 3</code> → 12</td></tr>
+            <tr><td><code>/</code></td><td>หาร ได้ทศนิยม</td><td><code>7 / 2</code> → 3.5</td></tr>
+            <tr><td><code>//</code></td><td>หารเอาส่วนจำนวนเต็ม</td><td><code>7 // 2</code> → 3</td></tr>
+            <tr><td><code>%</code></td><td>หารเอาเศษ</td><td><code>7 % 2</code> → 1</td></tr>
+            <tr><td><code>**</code></td><td>ยกกำลัง</td><td><code>2 ** 3</code> → 8</td></tr>
+          </tbody></table></div>
+          <p>ลำดับทั่วไป: <strong>วงเล็บ → ยกกำลัง → คูณ/หาร → บวก/ลบ</strong> ระดับเดียวกันคำนวณซ้ายไปขวา ใช้วงเล็บเมื่ออยากกำหนดลำดับให้ชัด</p>
+        </article>
+        <div class="lab" id="labs-arithmetic">
+          <span class="tag">ลองทำ · เครื่องคำนวณ</span>
+          <h3>เปลี่ยนตัวเลขแล้วดูผล</h3>
+          <p>เลือกการคำนวณเพื่อเปรียบเทียบหารปกติ หารเอาส่วนเต็ม และหารเอาเศษ</p>
+          <div class="controls">
+            <label><span class="lab-label">ตัวตั้ง</span><input id="arith-a" type="number" value="17" step="1"></label>
+            <label><span class="lab-label">การคำนวณ</span><select id="arith-op"><option value="+">บวก +</option><option value="-">ลบ −</option><option value="*">คูณ ×</option><option value="/">หาร /</option><option value="//">หารเอาส่วนเต็ม //</option><option value="%">หารเอาเศษ %</option><option value="**">ยกกำลัง **</option></select></label>
+            <label><span class="lab-label">ตัวหาร/ตัวที่สอง</span><input id="arith-b" type="number" value="5" step="1"></label>
+            <button class="button button-small" id="arith-run" type="button">คำนวณ</button>
+          </div>
+          <div class="output" id="arith-output" aria-live="polite">17 % 5 = <strong>2</strong> — มีเศษเหลือ 2</div>
+        </div>
+      </div>
+
+      <article class="lesson" id="logic" style="margin-top:16px">
+        <span class="tag"><span class="number">C</span> ตรรกะและการตัดสินใจ</span>
+        <h3>เงื่อนไขคือคำถามที่มีคำตอบ True หรือ False</h3>
+        <p>ตัวเปรียบเทียบ <code>==</code> เท่ากับ, <code>!=</code> ไม่เท่ากับ, <code>&gt;</code> มากกว่า, <code>&lt;</code> น้อยกว่า, <code>&gt;=</code> มากกว่าหรือเท่ากับ, <code>&lt;=</code> น้อยกว่าหรือเท่ากับ ส่วน <code>=</code> เอาไว้กำหนดค่าให้ตัวแปร</p>
+        <div class="grid-2">
+          <div>
+            <div class="table-wrap"><table><thead><tr><th>ตัวดำเนินการ</th><th>อ่านว่า</th><th>ตัวอย่าง</th></tr></thead><tbody>
+              <tr><td><code>and</code></td><td>และ — ต้องจริงทั้งคู่</td><td>มีตั๋ว <em>และ</em> ยังไม่หมดที่นั่ง</td></tr>
+              <tr><td><code>or</code></td><td>หรือ — จริงอย่างน้อยหนึ่ง</td><td>จ่ายเงินสด <em>หรือ</em> สแกนจ่าย</td></tr>
+              <tr><td><code>not</code></td><td>กลับค่าความจริง</td><td><code>not True</code> ได้ <code>False</code></td></tr>
+            </tbody></table></div>
+            <p>ความสำคัญของตรรกะ: <code>not</code> ก่อน <code>and</code> ก่อน <code>or</code> ใส่วงเล็บช่วยให้อ่านง่าย</p>
+          </div>
+          <div class="lab">
+            <span class="tag">ลองทำ · สวิตช์ตรรกะ</span>
+            <h3>กดเปลี่ยน A และ B</h3>
+            <p>สังเกตว่าผลลัพธ์ของ “และ / หรือ” เปลี่ยนอย่างไรเมื่อเปลี่ยนค่าความจริง</p>
+            <div class="truth-grid">
+              <button class="truth-choice" type="button" data-truth="A" aria-pressed="true">A = True</button>
+              <button class="truth-choice" type="button" data-truth="B" aria-pressed="true">B = True</button>
+            </div>
+            <div class="truth-output" id="truth-output" aria-live="polite">A and B = <strong>True</strong><br>A or B = <strong>True</strong><br>not A = <strong>False</strong></div>
+          </div>
+        </div>
+        <h4>เลือกทำงานด้วย if / elif / else</h4>
+        <p>Python ตรวจเงื่อนไขจากบนลงล่าง แล้วทำเฉพาะทางแรกที่เป็นจริง การเยื้องบรรทัดให้ตรงกันสำคัญมาก เพราะบอกว่าคำสั่งใดอยู่ในเงื่อนไข</p>
+        <div class="code-card"><div class="code-label"><span>PYTHON</span><span>ให้คะแนนเป็นช่วง</span></div><pre><code>score = 75
+
+if score >= 80:
+    print("ดีมาก")
+elif score >= 70:
+    print("ดี")
+else:
+    print("ฝึกเพิ่ม")</code></pre></div>
+        <div class="lab">
+          <span class="tag">ลองทำ · เงื่อนไขคะแนน</span>
+          <div class="controls">
+            <label><span class="lab-label">ปรับคะแนน 0–100</span><input id="score-range" type="range" min="0" max="100" value="75"></label>
+            <output class="mono" id="score-value" for="score-range">75</output>
+          </div>
+          <div class="output" id="score-output" aria-live="polite">เมื่อคะแนนเป็น 75 โปรแกรมจะเลือกทาง “ดี”</div>
+        </div>
+      </article>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="lab">
+          <span class="tag">ลองทำ · วนซ้ำ for</span>
+          <h3>range เริ่มตรงไหน หยุดตรงไหน</h3>
+          <p><code>range(เริ่ม, หยุดก่อน, ระยะก้าว)</code> ไม่รวมเลขปลายทาง</p>
+          <div class="controls">
+            <label><span class="lab-label">เริ่ม</span><input id="range-start" type="number" value="1"></label>
+            <label><span class="lab-label">หยุดก่อน</span><input id="range-stop" type="number" value="10"></label>
+            <label><span class="lab-label">ระยะก้าว</span><input id="range-step" type="number" value="2"></label>
+            <button class="button button-small" id="range-run" type="button">แสดงลำดับ</button>
+          </div>
+          <div class="range-result" id="range-output" aria-live="polite"><span>1</span><span>3</span><span>5</span><span>7</span><span>9</span></div>
+        </div>
+        <article class="lesson">
+          <span class="tag"><span class="number">D</span> วนซ้ำ while</span>
+          <h3>ทำซ้ำตราบใดที่เงื่อนไขยังจริง</h3>
+          <p>ต่างจากการวนตามจำนวนรอบที่ระบุไว้โดยตรง โปรแกรมจะกลับไปตรวจเงื่อนไขก่อนเริ่มรอบใหม่</p>
+          <div class="code-card"><div class="code-label"><span>PYTHON</span><span>ค่าที่พิมพ์ออกมา: 32</span></div><pre><code>n = 1
+while n &lt; 20:
+    n = n * 2
+print(n)</code></pre></div>
+          <p>ค่าเปลี่ยนเป็น 2, 4, 8, 16, 32 แล้วตรวจใหม่: <code>32 &lt; 20</code> เป็นเท็จ จึงหยุด อย่าลืมปรับค่าที่ใช้ตรวจ ไม่เช่นนั้นอาจวนไม่รู้จบ</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="functions">
+      <div class="section-heading">
+        <div><div class="section-kicker">03 · ใช้ซ้ำให้เป็นระบบ</div><h2>ฟังก์ชัน</h2></div>
+        <p>ตั้งชื่อชุดคำสั่งเพื่อเรียกใช้ซ้ำ ช่วยแบ่งงานย่อยและลดการเขียนโค้ดซ้ำ</p>
+      </div>
+      <div class="grid-2">
+        <article class="lesson">
+          <span class="tag"><span class="number">1</span> ส่วนประกอบ</span>
+          <h3>รับข้อมูล → ทำงาน → ส่งคำตอบกลับ</h3>
+          <div class="code-card"><div class="code-label"><span>PYTHON</span><span>ฟังก์ชันหาพื้นที่</span></div><pre><code>def area(width, height=1):
+    result = width * height
+    return result
+
+print(area(3, 4))  # 12
+print(area(5))     # 5 (height ใช้ค่าเริ่มต้น 1)</code></pre></div>
+          <ul>
+            <li><code>def</code> ประกาศฟังก์ชัน</li>
+            <li><code>width</code> และ <code>height</code> เป็นพารามิเตอร์ (ช่องรับข้อมูล)</li>
+            <li><code>area(3, 4)</code> คือเรียกฟังก์ชัน โดยส่งอาร์กิวเมนต์ 3 และ 4</li>
+            <li><code>height=1</code> คือค่าเริ่มต้น ใช้เมื่อไม่ได้ส่งค่านั้นเข้ามา</li>
+            <li><code>return</code> ส่งคำตอบกลับ เพื่อนำไปเก็บหรือคำนวณต่อ</li>
+          </ul>
+        </article>
+        <div>
+          <article class="lesson">
+            <span class="tag"><span class="number">2</span> print ไม่ใช่ return</span>
+            <h3>แสดงผลกับส่งค่ากลับคนละหน้าที่</h3>
+            <div class="grid-2">
+              <div class="card" style="padding:15px;box-shadow:none">
+                <h3><code>print()</code></h3><p>แสดงให้คนเห็นบนหน้าจอ แต่ไม่ได้ส่งค่านั้นให้ส่วนอื่นนำไปคำนวณ</p>
+              </div>
+              <div class="card" style="padding:15px;box-shadow:none">
+                <h3><code>return</code></h3><p>ส่งค่ากลับไปให้โปรแกรมเรียกใช้ต่อ หากไม่มี return ฟังก์ชันจะให้ค่า <code>None</code></p>
+              </div>
+            </div>
+          </article>
+          <div class="lab" style="margin-top:16px">
+            <span class="tag">ลองทำ · ฟังก์ชันคำนวณพื้นที่</span>
+            <h3>กำหนดความกว้างและความสูง</h3>
+            <p>ฟังก์ชันรับค่าทั้งสอง แล้วคืนผลคูณกลับมา</p>
+            <div class="controls">
+              <label><span class="lab-label">กว้าง</span><input id="area-width" type="number" value="5" min="0" step="0.5"></label>
+              <label><span class="lab-label">สูง</span><input id="area-height" type="number" value="3" min="0" step="0.5"></label>
+              <button class="button button-small" id="area-run" type="button">เรียกฟังก์ชัน</button>
+            </div>
+            <div class="output" id="area-output" aria-live="polite">area(5, 3) ส่งค่ากลับมาเป็น <strong>15</strong> ตารางหน่วย</div>
+          </div>
+        </div>
+      </div>
+      <article class="lesson" style="margin-top:16px">
+        <h3>ฟังก์ชันสำเร็จรูปที่เจอบ่อย</h3>
+        <div class="pill-row">
+          <span class="pill"><code>len(x)</code> นับจำนวน</span>
+          <span class="pill"><code>max(x)</code> ค่ามากสุด</span>
+          <span class="pill"><code>min(x)</code> ค่าน้อยสุด</span>
+          <span class="pill"><code>sum(x)</code> รวมผล</span>
+          <span class="pill"><code>abs(x)</code> ค่าสัมบูรณ์</span>
+          <span class="pill"><code>round(x, n)</code> ปัดทศนิยม</span>
+          <span class="pill"><code>int(x)</code> แปลงเป็นจำนวนเต็ม</span>
+          <span class="pill"><code>str(x)</code> แปลงเป็นข้อความ</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="lists">
+      <div class="section-heading">
+        <div><div class="section-kicker">04 · เก็บหลายค่า</div><h2>ลิสต์ (List)</h2></div>
+        <p>ลิสต์เก็บข้อมูลหลายชิ้นตามลำดับ เช่น คะแนนหลายคน สมาชิกตัวแรกอยู่ตำแหน่ง 0 และแก้ไขรายการได้</p>
+      </div>
+      <div class="grid-2">
+        <article class="lesson">
+          <span class="tag"><span class="number">1</span> ตำแหน่งสมาชิก</span>
+          <div class="code-card"><div class="code-label"><span>PYTHON</span><span>ลิสต์คะแนน</span></div><pre><code>scores = [80, 95, 72, 88]
+scores[0]   # 80: สมาชิกตัวแรก
+scores[2]   # 72: สมาชิกตำแหน่ง 2
+scores[-1]  # 88: สมาชิกตัวท้าย
+len(scores) # 4: จำนวนสมาชิก</code></pre></div>
+          <p>ตำแหน่งเริ่มที่ 0 ไม่ใช่ 1 ดังนั้นลิสต์ 4 ตัวมีตำแหน่ง 0, 1, 2, 3 ส่วน `-1` หมายถึงนับจากท้าย</p>
+          <div class="callout"><strong>จำง่าย:</strong> จำนวนสมาชิก 4 ตัว แต่ตำแหน่งสุดท้ายคือ 3 เพราะตำแหน่งเริ่มจากศูนย์</div>
+        </article>
+        <article class="lesson">
+          <span class="tag"><span class="number">2</span> เพิ่ม แก้ไข และวนอ่าน</span>
+          <div class="code-card"><div class="code-label"><span>PYTHON</span><span>การเปลี่ยนลิสต์</span></div><pre><code>scores.append(90)      # เพิ่มต่อท้าย
+scores[0] = 85         # เปลี่ยนตัวแรก
+scores.insert(1, 77)   # แทรกที่ตำแหน่ง 1
+scores.remove(72)      # ลบค่าตัวแรกที่ตรงกัน
+last = scores.pop()    # เอาตัวท้ายออกและรับค่ากลับ
+
+for score in scores:
+    print(score)</code></pre></div>
+          <p><code>append</code> เพิ่มหนึ่งรายการต่อท้าย ส่วน <code>for</code> ช่วยอ่านสมาชิกทีละตัวตามลำดับ</p>
+        </article>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="lab">
+          <span class="tag">ลองทำ · จัดการลิสต์</span>
+          <h3>แก้รายการแล้วดูตำแหน่ง</h3>
+          <p>พิมพ์ตัวเลขคั่นด้วยจุลภาค แล้วลองเพิ่ม ลบ หรือเรียงลำดับ</p>
+          <label><span class="lab-label">สมาชิกเริ่มต้น</span><input id="list-input" type="text" value="5, 2, 8, 1" autocomplete="off"></label>
+          <div class="controls" style="margin-top:9px">
+            <label><span class="lab-label">ค่าที่จะเพิ่ม/ลบ</span><input id="list-value" type="number" value="9" step="1"></label>
+            <button class="button button-small" id="list-append" type="button">เพิ่มต่อท้าย</button>
+            <button class="button button-small" id="list-remove" type="button">ลบค่านี้</button>
+          </div>
+          <div class="controls" style="margin-top:9px">
+            <button class="button button-small" id="list-sort" type="button">เรียงน้อยไปมาก</button>
+            <button class="button button-small" id="list-reverse" type="button">กลับลำดับ</button>
+          </div>
+          <div class="list-display" id="list-display" aria-live="polite">
+            <span class="list-item">5<small>[0]</small></span><span class="list-item">2<small>[1]</small></span><span class="list-item">8<small>[2]</small></span><span class="list-item">1<small>[3]</small></span>
+          </div>
+          <div class="output" id="list-output">ลิสต์มี 4 รายการ ตำแหน่งสุดท้ายคือ [3]</div>
+        </div>
+        <article class="lesson">
+          <span class="tag"><span class="number">3</span> คิดผลรวมด้วยการวนซ้ำ</span>
+          <h3>สะสมค่าทีละตัว</h3>
+          <div class="code-card"><div class="code-label"><span>PYTHON</span><span>หาค่าเฉลี่ย</span></div><pre><code>scores = [80, 95, 72, 88]
+total = 0
+
+for score in scores:
+    total = total + score
+
+average = total / len(scores)</code></pre></div>
+          <p>เริ่ม <code>total</code> เป็น 0 จากนั้นแต่ละรอบนำคะแนนปัจจุบันมาบวกสะสม เมื่อวนครบจึงหารด้วยจำนวนสมาชิก</p>
+          <div class="callout">ลิสต์เหมาะกับข้อมูลที่เป็นชุด เช่น คะแนน ชื่อสมาชิก อุณหภูมิรายวัน หรือรายการสินค้า</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="binary">
+      <div class="section-heading">
+        <div><div class="section-kicker">05 · ภาษาของคอมพิวเตอร์</div><h2>เลขฐานสอง</h2></div>
+        <p>วงจรคอมพิวเตอร์แทนสถานะได้ง่ายด้วยสองค่า เช่น ไม่มีสัญญาณ/มีสัญญาณ จึงใช้ 0 และ 1 เป็นพื้นฐาน</p>
+      </div>
+      <div class="grid-2">
+        <article class="lesson">
+          <span class="tag"><span class="number">1</span> ค่าประจำหลัก</span>
+          <h3>แต่ละหลักมีค่าเป็นกำลังของ 2</h3>
+          <p>นับจากขวาไปซ้าย เริ่ม 1 แล้วคูณ 2 ทุกครั้ง</p>
+          <div class="table-wrap"><table><thead><tr><th>หลักจากขวา</th><th>8</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr></thead><tbody><tr><th>ค่าประจำหลัก</th><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr></tbody></table></div>
+          <p>1 บิตมีค่า 0 หรือ 1; 8 บิตคือ 1 ไบต์ รูปแบบ 8 บิตมีได้ <strong>2⁸ = 256 แบบ</strong> จึงแทนจำนวนเต็มไม่ติดลบ 0–255 ได้</p>
+          <div class="callout">หน่วยเก็บข้อมูลที่พบทั่วไป: 8 บิต = 1 ไบต์; 1 KB ≈ 1,024 ไบต์; 1 MB ≈ 1,024 KB</div>
+        </article>
+        <article class="lesson">
+          <span class="tag"><span class="number">2</span> แปลงฐานสองเป็นฐานสิบ</span>
+          <h3>บวกค่าของหลักที่เป็น 1</h3>
+          <p><code>1101₂</code> มีเลข 1 ที่หลัก 8, 4 และ 1 จึงได้ <code>8 + 4 + 1 = 13</code> หรือ <code>13₁₀</code></p>
+          <div class="code-card"><div class="code-label"><span>ตัวอย่าง</span><span>1101₂ = 13₁₀</span></div><pre><code>หลัก:       8  4  2  1
+เลขฐานสอง:  1  1  0  1
+คำนวณ:      8 + 4 + 0 + 1 = 13</code></pre></div>
+          <h4>แปลงฐานสิบเป็นฐานสอง</h4>
+          <p>เลือกค่าประจำหลักที่รวมกันได้เลขนั้น เช่น <code>25 = 16 + 8 + 1</code> จึงเขียนบิตเป็น <code>11001₂</code> หรือหารด้วย 2 ซ้ำ ๆ แล้วอ่านเศษจากล่างขึ้นบน</p>
+        </article>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="lab">
+          <span class="tag">ลองทำ · ฐานสิบ → ฐานสอง</span>
+          <h3>ใส่จำนวนเต็มที่ต้องการ</h3>
+          <div class="controls">
+            <label><span class="lab-label">เลขฐานสิบ (0–255)</span><input id="decimal-input" type="number" min="0" max="255" value="25"></label>
+            <button class="button button-small" id="decimal-run" type="button">แปลงเป็นฐานสอง</button>
+          </div>
+          <div class="output" id="decimal-output" aria-live="polite">25₁₀ = <strong>00011001₂</strong></div>
+          <div class="binary-digits" id="decimal-bits" aria-label="ค่าประจำหลักของแต่ละบิต"></div>
+        </div>
+        <div class="lab">
+          <span class="tag">ลองทำ · ฐานสอง → ฐานสิบ</span>
+          <h3>พิมพ์ 0 และ 1 ได้ไม่เกิน 8 หลัก</h3>
+          <label><span class="lab-label">เลขฐานสอง</span><input id="binary-input" type="text" inputmode="numeric" value="1101" maxlength="8" autocomplete="off"></label>
+          <div class="output" id="binary-output" aria-live="polite">1101₂ = <strong>13₁₀</strong> (8 + 4 + 1)</div>
+          <div class="callout">เมื่อบวกฐานสอง: <code>1 + 1 = 10₂</code> คือเขียน 0 แล้วทด 1 ไปหลักถัดไป</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="m3">
+      <div class="section-heading">
+        <div><div class="section-kicker">06 · เทคโนโลยีในชีวิตจริง</div><h2>เนื้อหา ม.3</h2></div>
+        <p>ออกแบบแอปให้ตรงผู้ใช้ เชื่อมอุปกรณ์ IoT วิเคราะห์ข้อมูล และใช้งานสื่อดิจิทัลอย่างรับผิดชอบ</p>
+      </div>
+      <article class="lesson">
+        <span class="tag"><span class="number">1</span> ออกแบบแอปด้วย Design Thinking</span>
+        <h3>ทำความเข้าใจปัญหาก่อนสร้างทางแก้</h3>
+        <p>กระบวนการ 5 ขั้นนี้วนกลับไปปรับปรุงได้ ไม่จำเป็นต้องเดินหน้าเป็นเส้นตรงเสมอ</p>
+        <div class="design-tabs" role="tablist" aria-label="ขั้นตอนการคิดเชิงออกแบบ">
+          <button type="button" role="tab" data-design="0" aria-selected="true">1 เข้าใจผู้ใช้</button>
+          <button type="button" role="tab" data-design="1" aria-selected="false">2 กำหนดปัญหา</button>
+          <button type="button" role="tab" data-design="2" aria-selected="false">3 คิดแนวทาง</button>
+          <button type="button" role="tab" data-design="3" aria-selected="false">4 สร้างต้นแบบ</button>
+          <button type="button" role="tab" data-design="4" aria-selected="false">5 ทดสอบ</button>
+        </div>
+        <div class="design-detail" id="design-detail" role="tabpanel" aria-live="polite">
+          <h4>Empathize · เข้าใจผู้ใช้</h4>
+          <p>สังเกตหรือสัมภาษณ์ว่าใครกำลังเจอปัญหาอะไร และเขาต้องการอะไร อย่าเพิ่งเดาคำตอบแทนผู้ใช้</p>
+        </div>
+        <div class="callout"><strong>ตัวอย่าง:</strong> ถ้าจะทำแอปเตือนดื่มน้ำ ให้ถามผู้ใช้ก่อนว่าเขาลืมดื่มน้ำช่วงไหน แล้วค่อยออกแบบวิธีเตือนที่ไม่รบกวน</div>
+      </article>
+
+      <div class="grid-2" style="margin-top:16px">
+        <article class="lesson">
+          <span class="tag"><span class="number">2</span> แอปแบบ Event-driven</span>
+          <h3>รอเหตุการณ์ แล้วจึงทำงาน</h3>
+          <p>แอปบนมือถือมักรอเหตุการณ์ เช่น แตะปุ่ม กดบันทึก หรือเขย่าเครื่อง แล้วเรียกชุดคำสั่งที่ผูกกับเหตุการณ์นั้น</p>
+          <div class="code-card"><div class="code-label"><span>แนวคิด</span><span>ปุ่มบันทึกข้อมูล</span></div><pre><code>เมื่อผู้ใช้กดปุ่มบันทึก:
+    ถ้ากรอกข้อมูลครบ:
+        บันทึกข้อมูล
+    มิฉะนั้น:
+        แสดงคำแนะนำให้กรอกให้ครบ</code></pre></div>
+          <p>เครื่องมือที่ใช้เรียนรู้การสร้างแอป เช่น MIT App Inventor, Thunkable และ Scratch</p>
+        </article>
+        <article class="lesson">
+          <span class="tag"><span class="number">3</span> องค์ประกอบ IoT</span>
+          <h3>รับรู้ → คิด → สื่อสาร → ลงมือทำ</h3>
+          <div class="mini-flow">
+            <div class="flow-item">เซนเซอร์<span>รับข้อมูล</span></div>
+            <div class="flow-item">ไมโครคอนโทรลเลอร์<span>ประมวลผล</span></div>
+            <div class="flow-item">ตัวขับเร้า<span>ลงมือทำ</span></div>
+          </div>
+          <p style="margin-top:13px">เครือข่ายส่งข้อมูลระหว่างอุปกรณ์ แอปหรือคลาวด์ช่วยเก็บ แสดงผล หรือส่งคำสั่งกลับ</p>
+        </article>
+      </div>
+
+      <article class="lesson" style="margin-top:16px">
+        <span class="tag"><span class="number">4</span> ทดลองระบบรดน้ำ IoT</span>
+        <h3>เซนเซอร์วัดดิน แล้วตัดสินใจเปิดปั๊ม</h3>
+        <p>ถ้าความชื้นในดินต่ำกว่าค่าที่ตั้งไว้ ระบบจะสั่งปั๊มน้ำทำงาน ตัวเลขด้านล่างเป็นตัวอย่างจำลองเพื่อเรียนรู้หลักการ</p>
+        <div class="grid-2">
+          <div class="lab" style="box-shadow:none">
+            <label class="lab-label" for="soil-value">ความชื้นในดิน: <output id="soil-label">35%</output></label>
+            <input id="soil-value" type="range" min="0" max="100" value="35">
+            <div class="iot-gauge" aria-hidden="true"><span id="soil-gauge" style="width:35%"></span></div>
+            <label class="lab-label" for="soil-threshold">เปิดปั๊มเมื่อความชื้นต่ำกว่า: <output id="threshold-label">40%</output></label>
+            <input id="soil-threshold" type="range" min="10" max="80" value="40">
+          </div>
+          <div class="lab" style="box-shadow:none">
+            <span class="tag">ผลการประมวลผล</span>
+            <div id="pump-status" aria-live="polite"><span class="status-pill">● ปั๊มน้ำกำลังทำงาน</span></div>
+            <p id="pump-explanation" style="margin-top:12px">เซนเซอร์อ่านได้ 35% ซึ่งต่ำกว่าค่าที่ตั้งไว้ 40% จึงสั่งเปิดปั๊มน้ำ</p>
+            <div class="pill-row"><span class="pill">เซนเซอร์: รับรู้</span><span class="pill">บอร์ด: ตัดสินใจ</span><span class="pill">ปั๊ม: ลงมือทำ</span></div>
+          </div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>อุปกรณ์</th><th>ตรวจวัด/ทำหน้าที่</th></tr></thead><tbody>
+          <tr><td>LDR</td><td>วัดความเข้มแสง</td></tr>
+          <tr><td>PIR</td><td>ตรวจจับการเคลื่อนไหว</td></tr>
+          <tr><td>DHT11 / DHT22</td><td>วัดอุณหภูมิและความชื้นในอากาศ</td></tr>
+          <tr><td>Soil Moisture</td><td>วัดความชื้นในดิน</td></tr>
+          <tr><td>Ultrasonic</td><td>วัดระยะทางด้วยคลื่นเสียง</td></tr>
+          <tr><td>Actuator (ตัวขับเร้า)</td><td>เปลี่ยนคำสั่งเป็นการกระทำ เช่น มอเตอร์ ปั๊ม รีเลย์ หรือ LED</td></tr>
+        </tbody></table></div>
+        <div class="callout">อุปกรณ์ IoT ก็ควรตั้งรหัสผ่านที่คาดเดายาก อัปเดตซอฟต์แวร์ และส่งข้อมูลเท่าที่จำเป็น</div>
+      </article>
+
+      <div class="grid-2" style="margin-top:16px">
+        <article class="lesson">
+          <span class="tag"><span class="number">5</span> วิเคราะห์ข้อมูล</span>
+          <h3>ค่าเฉลี่ย มัธยฐาน ฐานนิยม และพิสัย</h3>
+          <ul>
+            <li><strong>ค่าเฉลี่ย (Mean):</strong> ผลรวม ÷ จำนวนข้อมูล</li>
+            <li><strong>มัธยฐาน (Median):</strong> ค่าตรงกลางหลังเรียงข้อมูล ถ้าจำนวนข้อมูลเป็นเลขคู่ให้เฉลี่ยสองค่ากลาง</li>
+            <li><strong>ฐานนิยม (Mode):</strong> ค่าที่พบซ้ำบ่อยที่สุด</li>
+            <li><strong>พิสัย (Range):</strong> ค่ามากที่สุด − ค่าน้อยที่สุด</li>
+          </ul>
+          <p>ชุดข้อมูล <code>4, 5, 8, 8, 15</code>: ค่าเฉลี่ย 8, มัธยฐาน 8, ฐานนิยม 8, พิสัย 11</p>
+        </article>
+        <div class="lab">
+          <span class="tag">ลองทำ · สรุปข้อมูล</span>
+          <h3>แก้ตัวเลขเพื่อดูสถิติ</h3>
+          <p>ใส่จำนวนเต็มหรือทศนิยม คั่นด้วยจุลภาค</p>
+          <label><span class="lab-label">ชุดข้อมูล</span><input id="stats-input" type="text" value="4, 5, 8, 8, 15" autocomplete="off"></label>
+          <button class="button button-small" id="stats-run" type="button" style="margin-top:9px">คำนวณสถิติ</button>
+          <div class="output" id="stats-output" aria-live="polite">ค่าเฉลี่ย 8 · มัธยฐาน 8 · ฐานนิยม 8 · พิสัย 11</div>
+          <div class="bar-chart" id="stats-chart" aria-label="กราฟแท่งแสดงข้อมูล"></div>
+        </div>
+      </div>
+
+      <article class="lesson" style="margin-top:16px">
+        <h3>เลือกกราฟตามสิ่งที่ต้องการสื่อ</h3>
+        <div class="grid-3">
+          <div class="card" style="box-shadow:none"><span class="tag">เปรียบเทียบ</span><h3>แผนภูมิแท่ง</h3><p>เทียบจำนวนระหว่างกลุ่ม เช่น จำนวนหนังสือที่แต่ละห้องอ่าน</p></div>
+          <div class="card" style="box-shadow:none"><span class="tag">ดูแนวโน้ม</span><h3>กราฟเส้น</h3><p>ดูการเปลี่ยนแปลงตามเวลา เช่น อุณหภูมิในแต่ละวัน</p></div>
+          <div class="card" style="box-shadow:none"><span class="tag">ดูความสัมพันธ์</span><h3>แผนภาพการกระจาย</h3><p>ดูว่าข้อมูลสองชุดเกี่ยวข้องกันอย่างไร</p></div>
+        </div>
+        <p style="margin-top:14px">กราฟวงกลมเหมาะกับการแสดงสัดส่วนของส่วนย่อยเทียบกับทั้งหมด ควรตรวจชื่อกราฟ หน่วย และจุดเริ่มต้นของแกน เพราะการตัดแกนอาจทำให้ความแตกต่างดูมากเกินจริง</p>
+        <div class="callout">สูตรตารางทำงานที่พบบ่อย: <code>=SUM(A1:A5)</code> รวม, <code>=AVERAGE(A1:A5)</code> เฉลี่ย, <code>=MAX()</code> มากสุด, <code>=MIN()</code> น้อยสุด, <code>=COUNT()</code> นับตัวเลข, <code>=IF(B2&gt;=50,"ผ่าน","ไม่ผ่าน")</code> ตรวจเงื่อนไข</div>
+      </article>
+
+      <div class="grid-2" style="margin-top:16px">
+        <article class="lesson">
+          <span class="tag"><span class="number">6</span> รู้เท่าทันข้อมูลออนไลน์</span>
+          <h3>เห็นโพสต์แล้วควรตรวจอะไร</h3>
+          <ul>
+            <li>ใครเขียนหรือหน่วยงานใดรับผิดชอบ มีความเชี่ยวชาญเรื่องนั้นไหม</li>
+            <li>เผยแพร่เมื่อไร ยังทันสมัยหรือเปล่า</li>
+            <li>มีแหล่งอ้างอิงให้ตรวจสอบ และแหล่งอื่นยืนยันตรงกันไหม</li>
+            <li>จุดประสงค์เพื่อให้ความรู้ ขายของ หรือชักจูงให้เชื่อ</li>
+          </ul>
+          <p>ถ้อยคำเร้าอารมณ์ เช่น “แชร์ด่วน” หรืออ้างว่าผลลัพธ์แน่นอน 100% ไม่ใช่หลักฐาน ให้หยุดตรวจจากแหล่งที่เชื่อถือได้ก่อน ยอดแชร์ไม่ได้ยืนยันความถูกต้อง</p>
+        </article>
+        <article class="lesson">
+          <span class="tag"><span class="number">7</span> เหตุผลวิบัติ</span>
+          <h3>ข้อโต้แย้งที่ฟังดูน่าเชื่อแต่เหตุผลไม่พอ</h3>
+          <ul>
+            <li><strong>โจมตีตัวบุคคล:</strong> โจมตีคนพูดแทนการตอบประเด็น</li>
+            <li><strong>อ้างคนส่วนใหญ่:</strong> คิดว่าถูกเพราะคนจำนวนมากทำ</li>
+            <li><strong>ทางเลือกเท็จ:</strong> ทำเหมือนมีเพียงสองทาง ทั้งที่มีทางอื่น</li>
+            <li><strong>สรุปเกินเหตุ:</strong> ใช้ตัวอย่างน้อยแล้วเหมารวม</li>
+            <li><strong>ลาดลื่น:</strong> อ้างว่าขั้นเล็ก ๆ จะนำไปสู่ผลร้ายต่อเนื่องโดยไม่มีหลักฐานพอ</li>
+            <li><strong>เหตุผลวงกลม:</strong> ใช้ข้อสรุปเดิมมายืนยันตัวเอง</li>
+            <li><strong>บิดเบือนข้อโต้แย้ง:</strong> เปลี่ยนคำพูดอีกฝ่ายให้สุดโต่งแล้วโจมตีสิ่งที่เปลี่ยนไป</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="lesson" style="margin-top:16px">
+        <span class="tag"><span class="number">8</span> พลเมืองดิจิทัล กฎหมาย และสิทธิ</span>
+        <div class="grid-3">
+          <div class="card" style="box-shadow:none"><h3>บัญชีและข้อมูล</h3><p>อย่าแอบเข้าบัญชีคนอื่น อย่าเผยแพร่ข้อมูลเท็จเพื่อหลอกลวง และไม่ส่งข้อความรบกวนผู้อื่น</p></div>
+          <div class="card" style="box-shadow:none"><h3>ลิขสิทธิ์</h3><p>ภาพ เพลง หนังสือ ภาพยนตร์ และซอฟต์แวร์อาจมีเจ้าของสิทธิ ตรวจเงื่อนไข ขออนุญาตหรือใช้ตามสิทธิ และอ้างอิงแหล่งที่มา</p></div>
+          <div class="card" style="box-shadow:none"><h3>ข้อมูลส่วนบุคคล</h3><p>ชื่อ เบอร์โทร ที่อยู่ เลขประจำตัว และภาพใบหน้าอาจระบุตัวบุคคลได้ ไม่เปิดเผยข้อมูลของตนหรือผู้อื่นโดยไม่จำเป็น</p></div>
+        </div>
+        <div class="callout"><strong>จำไว้:</strong> การใช้เพื่อการศึกษาไม่ได้หมายความว่าใช้ผลงานของผู้อื่นได้ทุกกรณี ควรใช้เท่าที่จำเป็น ตรวจเงื่อนไข และให้เครดิตเจ้าของผลงาน</div>
+      </article>
+    </section>
+
+    <section class="section" id="guided-cases">
+      <div class="section-heading">
+        <div><div class="section-kicker">07 · ตัวอย่างจากแนวโจทย์ในลิงก์</div><h2>เห็นโจทย์แล้ว<br>ไล่คิดอย่างไร</h2></div>
+        <p>รวบรวมสถานการณ์จากลิงก์ทั้งสองชุดมาเรียบเรียงใหม่เป็นบทเรียนและตัวอย่างอธิบาย กดเปิดหัวข้อที่สนใจเพื่อดูวิธีคิด ไม่มีตัวเลือก ไม่มีคะแนน และไม่เก็บผลการทำ</p>
+      </div>
+
+      <article class="lesson">
+        <span class="tag"><span class="number">ม.1</span> อัลกอริทึม ผังงาน และความปลอดภัย</span>
+        <h3>จากสถานการณ์ สู่ขั้นตอนที่คอมพิวเตอร์ทำตามได้</h3>
+        <details class="case-file">
+          <summary>เลือกข้อมูลจำเป็น: แผนที่กับเมนูอาหาร</summary>
+          <div class="case-content">
+            <p><span class="case-label">สถานการณ์ตัวอย่าง</span><br>จะทำแผนที่จากโรงเรียนไปบ้าน หรือทำหน้าเมนูร้านอาหาร เราควรแสดงอะไร?</p>
+            <p><strong>วิธีคิด:</strong> เริ่มจากถามว่าผู้ใช้ต้องการทำอะไร ถ้าจะเดินทาง ข้อมูลที่ช่วยตัดสินใจคือถนน จุดเลี้ยว และทิศทาง; ถ้าจะเลือกอาหาร คือชื่อเมนูและราคา ส่วนสีผนังหรือยี่ห้อเตาไม่ช่วยให้งานนั้นสำเร็จ</p>
+            <div class="case-callout">นี่คือแนวคิดเชิงนามธรรม: เก็บเฉพาะข้อมูลที่ตอบเป้าหมาย ไม่ได้หมายความว่ารายละเอียดอื่นไม่มีประโยชน์ในทุกสถานการณ์</div>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>เลือกสัญลักษณ์ผังงาน: คำนวณกับตัดสินใจ</summary>
+          <div class="case-content">
+            <p><code>sum ← a + b</code> คือการคำนวณและกำหนดค่า จึงใช้<strong>สี่เหลี่ยมผืนผ้า</strong> ส่วน “คะแนน ≥ 50 หรือไม่?” เป็นคำถามที่แยกเป็นจริง/เท็จ จึงใช้<strong>สี่เหลี่ยมขนมเปียกปูน</strong></p>
+            <p>ผังงานพื้นฐานเริ่มและจบด้วยวงรี รับข้อมูลหรือแสดงผลด้วยสี่เหลี่ยมด้านขนาน ลูกศรแสดงลำดับ และทางออกจากการตัดสินใจควรติดป้ายให้รู้ว่าแต่ละทางหมายถึงอะไร</p>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>ไล่รหัสลำลองแยกเลขทีละหลักด้วย div และ mod</summary>
+          <div class="case-content">
+            <p>ตัวอย่าง: ต้องการหาผลรวมเลขแต่ละหลักของ 582 โดย <code>mod</code> ให้เศษ และ <code>div</code> ให้ผลหารจำนวนเต็ม</p>
+            <div class="code-card"><div class="code-label"><span>รหัสลำลอง</span><span>รวมเลขโดด</span></div><pre><code>n ← 582
+total ← 0
+ทำซ้ำ ขณะที่ n &gt; 0:
+    digit ← n mod 10
+    total ← total + digit
+    n ← n div 10
+แสดง total</code></pre></div>
+            <div class="table-wrap"><table class="trace-table"><thead><tr><th>ก่อนทำ</th><th>n mod 10 ได้เลขหลัก</th><th>total ใหม่</th><th>n div 10 ใหม่</th></tr></thead><tbody>
+              <tr><td>582</td><td>2</td><td>2</td><td>58</td></tr>
+              <tr><td>58</td><td>8</td><td>10</td><td>5</td></tr>
+              <tr><td>5</td><td>5</td><td>15</td><td>0</td></tr>
+            </tbody></table></div>
+            <p>เมื่อ n กลายเป็น 0 เงื่อนไข <code>n &gt; 0</code> เป็นเท็จ หยุดทำซ้ำ ผลรวมคือ <strong>15</strong> เคล็ดลับคือ mod 10 หยิบหลักขวาสุด ส่วน div 10 ตัดหลักขวาสุดทิ้ง</p>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>ทำไมการค้นหาแบบแบ่งครึ่งจึงเร็วกว่าไล่ทีละตัว</summary>
+          <div class="case-content">
+            <p>ถ้ารายการเรียงลำดับแล้ว เช่น เลข 1–100 เราดูค่ากลางก่อน ถ้าคำตอบมากกว่า ก็ตัดครึ่งล่างทิ้ง ถ้าน้อยกว่า ก็ตัดครึ่งบนทิ้ง ทุกครั้งเหลือพื้นที่ค้นหาราวครึ่งเดียว (แนวคิด Binary Search)</p>
+            <div class="lab" style="box-shadow:none">
+              <span class="tag">ลองดูการแบ่งช่วง</span>
+              <div class="controls">
+                <label><span class="lab-label">กำหนดเลขที่ซ่อนไว้ (1–100)</span><input id="search-target" type="number" min="1" max="100" value="73"></label>
+                <button class="button button-small" id="search-step" type="button">เดินหน้าหนึ่งรอบ</button>
+                <button class="button button-small" id="search-reset" type="button">เริ่มใหม่</button>
+              </div>
+              <div class="binary-search-track" aria-hidden="true"><span class="binary-search-range" id="search-range"></span><span class="binary-search-guess" id="search-guess"></span></div>
+              <div class="binary-search-meta"><span id="search-low">ช่วงล่าง: 1</span><span id="search-high">ช่วงบน: 100</span></div>
+              <div class="output" id="search-output" aria-live="polite">เริ่มค้นจากช่วง 1–100 ค่ากลางรอบแรกคือ 50</div>
+            </div>
+            <p>การค้นหาแบบแบ่งครึ่งใช้ได้เมื่อข้อมูล<strong>เรียงลำดับ</strong>แล้วเท่านั้น ถ้าข้อมูลไม่เรียง การตัดครึ่งอาจทิ้งคำตอบที่ยังอยู่ได้ สำหรับเลข 1–100 ใช้ไม่เกิน 7 รอบ เพราะจำนวนที่เป็นไปได้ถูกลดลงครึ่งหนึ่งทุกครั้ง</p>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>Scratch วาดรูปหลายเหลี่ยมและตัวแปรสะสม</summary>
+          <div class="case-content">
+            <p>รูป n เหลี่ยมด้านเท่าหมุนครบหนึ่งรอบ 360° จึงหมุนครั้งละ <code>360 ÷ n</code> เช่น ห้าเหลี่ยมหมุน <code>360 ÷ 5 = 72°</code> ในแต่ละรอบ</p>
+            <p>ถ้าตั้ง <code>score = 0</code> แล้วทำซ้ำ 5 ครั้ง โดยเพิ่มทีละ 2 ค่าท้ายสุดคือ <code>0 + 2 + 2 + 2 + 2 + 2 = 10</code> ใช้ตารางติดตามตัวแปรจะช่วยไม่ให้พลาดจำนวนรอบ</p>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>รับมือ OTP หลอกลวงและไฟล์เรียกค่าไถ่</summary>
+          <div class="case-content">
+            <p>ถ้ามีคนโทรหรือส่งข้อความอ้างเป็นธนาคารแล้วขอ OTP อย่าบอก อย่ากดลิงก์ ให้ติดต่อธนาคารผ่านเบอร์หรือแอปทางการที่หาเอง</p>
+            <p>ถ้าไฟล์ถูกเข้ารหัสและมีข้อความเรียกเงิน อาจเป็น ransomware (มัลแวร์เรียกค่าไถ่) ให้หยุดเชื่อมต่ออุปกรณ์กับเครือข่าย แจ้งผู้ดูแล/ผู้ใหญ่ ไม่รีบจ่ายหรือดาวน์โหลด “โปรแกรมแก้” จากเว็บไม่รู้จัก และกู้คืนจากสำเนาสำรองที่ปลอดภัย</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="lesson" style="margin-top:16px">
+        <span class="tag"><span class="number">ม.2</span> ตรรกะ Python ฟังก์ชัน ลิสต์ และเลขฐานสอง</span>
+        <h3>ค่อย ๆ แกะโจทย์ ไม่ต้องเดาคำตอบ</h3>
+        <details class="case-file">
+          <summary>ตรรกะ: กฎปีอธิกสุรทินและกฎ not</summary>
+          <div class="case-content">
+            <p>ปีที่หาร 4 ลงตัวมักเป็นปีอธิกสุรทิน แต่ปีที่หาร 100 ลงตัวจะไม่ใช่ เว้นแต่หาร 400 ลงตัวด้วย ดังนั้น 2000 เป็นปีอธิกสุรทิน แต่ 1900 ไม่ใช่</p>
+            <div class="code-card"><div class="code-label"><span>PYTHON</span><span>ตรวจปีอธิกสุรทิน</span></div><pre><code>year = int(input("ปี: "))
+is_leap = (year % 400 == 0) or (
+    year % 4 == 0 and year % 100 != 0
+)</code></pre></div>
+            <p>วงเล็บช่วยอ่านความหมาย: “หาร 400 ลงตัว” <strong>หรือ</strong> “หาร 4 ลงตัวและหาร 100 ไม่ลงตัว”</p>
+            <div class="controls">
+              <label><span class="lab-label">ลองใส่ปี</span><input id="leap-year" type="number" min="1" max="9999" value="2000"></label>
+              <button class="button button-small" id="leap-check" type="button">แสดงวิธีตัดสินใจ</button>
+            </div>
+            <div class="output" id="leap-output" aria-live="polite">2000 หาร 400 ลงตัว จึงเป็นปีอธิกสุรทิน</div>
+            <p><strong>กฎของ De Morgan:</strong> <code>not (A and B)</code> มีค่าเท่ากับ <code>(not A) or (not B)</code> — การปฏิเสธ “ทั้งสองอย่างจริง” หมายถึง “มีอย่างน้อยหนึ่งอย่างไม่จริง”</p>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>Python: แปลงข้อมูล สลับตัวแปร และลำดับคำนวณ</summary>
+          <div class="case-content">
+            <ul>
+              <li><code>input()</code> ให้ข้อความ: ถ้าผู้ใช้พิมพ์ 12 ค่าเริ่มต้นคือ <code>"12"</code>; ต้องใช้ <code>int(input())</code> ก่อนนำไปบวกเลข</li>
+              <li>การกำหนดค่าทำทีละบรรทัด: <code>a, b = b, a</code> ใช้สลับค่าใน Python ได้โดยไม่ทำค่าหาย</li>
+              <li><code>2 + 3 * 4</code> ได้ 14 เพราะคูณก่อน; ถ้าต้องการบวกก่อนเขียน <code>(2 + 3) * 4</code> ได้ 20</li>
+              <li>ใน if ซ้อน ตรวจเงื่อนไขชั้นนอกก่อน ถ้าไม่ผ่านก็ไม่เข้าไปตรวจคำสั่งด้านใน</li>
+            </ul>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>Python: นับรอบ สะสมค่า และตรวจลูปไม่รู้จบ</summary>
+          <div class="case-content">
+            <p><code>range(5, 0, -1)</code> ให้ค่า 5, 4, 3, 2, 1 รวม 5 รอบ (ไม่รวม 0) ส่วนการนับค่าที่เข้าเงื่อนไขทำโดยเพิ่มตัวนับเฉพาะเมื่อเงื่อนไขเป็นจริง</p>
+            <div class="code-card"><div class="code-label"><span>PYTHON</span><span>รวมเลขคู่ 1 ถึง 6</span></div><pre><code>total = 0
+for n in range(1, 7):
+    if n % 2 == 0:
+        total = total + n
+# total คือ 2 + 4 + 6 = 12</code></pre></div>
+            <p>ลูป while ต้องมีทางให้เงื่อนไขเปลี่ยน เช่น ลดตัวนับทุกครั้ง ถ้าเงื่อนไขเป็นจริงตลอดและไม่มีการเปลี่ยนค่าที่เกี่ยวข้อง โปรแกรมอาจติดลูปไม่รู้จบ</p>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>ฟังก์ชัน: ค่าเริ่มต้น ขอบเขตข้อมูล และลิสต์ตัดช่วง</summary>
+          <div class="case-content">
+            <p>ฟังก์ชันอาจถูกเรียกจากในลูป หรือเรียกฟังก์ชันอื่นซ้อนกันได้ พารามิเตอร์เป็นตัวแปรของการเรียกนั้น ส่วนตัวแปรที่สร้างในฟังก์ชันใช้ในฟังก์ชันเป็นหลัก</p>
+            <div class="code-card"><div class="code-label"><span>PYTHON</span><span>ตัดช่วงและหาค่าเฉลี่ย</span></div><pre><code>scores = [10, 20, 30, 40, 50]
+middle = scores[1:4]  # [20, 30, 40]
+average = sum(middle) / len(middle)  # 30</code></pre></div>
+            <p>ใน <code>[เริ่ม:หยุด]</code> ตำแหน่งเริ่มรวมอยู่ แต่ตำแหน่งหยุดไม่รวม ดังนั้น <code>[1:4]</code> ได้ตำแหน่ง 1, 2, 3</p>
+            <p>เวลาโจทย์ถาม “ค่าสูงสุด” ให้ใช้ <code>max(scores)</code>; ถ้าถาม “ค่าเฉลี่ย” ใช้ <code>sum(scores) / len(scores)</code> และอย่าลืมว่า <code>len([])</code> เป็น 0 จึงต้องจัดการลิสต์ว่างก่อนหาร</p>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>ฐานสอง: ค่าสูงสุด การบวก และรหัสตัวอักษร</summary>
+          <div class="case-content">
+            <p>ถ้าใช้ n บิตแทนจำนวนเต็มไม่ติดลบ ค่าสูงสุดคือ <code>2ⁿ − 1</code> เพราะค่าต่ำสุดคือ 0 เช่น 5 บิตสูงสุด <code>2⁵ − 1 = 31</code></p>
+            <div class="code-card"><div class="code-label"><span>บวกฐานสอง</span><span>0110₂ + 0011₂</span></div><pre><code>   0110   (6)
+ + 0011   (3)
+ -------
+   1001   (9)
+
+หลักที่ 1: 0 + 1 = 1
+หลักที่ 2: 1 + 1 = 10  เขียน 0 ทด 1</code></pre></div>
+            <p>แปลง 18 เป็นฐานสอง: <code>18 = 16 + 2</code> จึงเป็น <code>10010₂</code> ส่วน ASCII กำหนดเลขให้ตัวอักษร เช่น A = 65 และ D = 68 (อักษรเรียงต่อกันรหัสก็เพิ่มทีละ 1)</p>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>ฮาร์ดแวร์ หน่วยข้อมูล และการเชื่อมต่อเครือข่าย</summary>
+          <div class="case-content">
+            <ul>
+              <li><strong>CU</strong> ควบคุมและสั่งงาน; <strong>ALU</strong> คำนวณและเปรียบเทียบ</li>
+              <li><strong>RAM</strong> เก็บงานชั่วคราวระหว่างใช้เครื่อง; <strong>ROM</strong> เก็บคำสั่งเริ่มระบบ ไม่หายเมื่อปิดเครื่อง</li>
+              <li>จอสัมผัสทำได้ทั้งรับสัมผัสจากผู้ใช้และแสดงภาพ จึงเป็นทั้ง input และ output</li>
+              <li>ถ้าคิดหน่วยแบบ 1 GB = 1,024 MB, 3 GB = 3 × 1,024 = 3,072 MB</li>
+              <li>โครงข่ายแบบ Mesh มีหลายเส้นทาง หากสายหนึ่งขาดยังอ้อมทางอื่นได้ แต่ต้องใช้สายและอุปกรณ์มาก</li>
+              <li>โมเด็มแปลงสัญญาณให้เหมาะกับสื่อส่งข้อมูล; ใยแก้วนำแสงส่งข้อมูลด้วยแสงและถูกรบกวนจากคลื่นแม่เหล็กไฟฟ้าน้อย</li>
+            </ul>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>สัญญาอนุญาต Creative Commons และการกลั่นแกล้งออนไลน์</summary>
+          <div class="case-content">
+            <p><strong>CC BY</strong> นำไปใช้หรือดัดแปลงได้รวมถึงใช้เชิงพาณิชย์ โดยต้องให้เครดิตตามเงื่อนไข; <strong>CC BY-NC</strong> ต้องให้เครดิตและห้ามใช้เชิงพาณิชย์ ให้ดูเงื่อนไขฉบับจริงก่อนใช้เสมอ</p>
+            <p>ถ้าถูกกลั่นแกล้งออนไลน์ ให้เก็บหลักฐาน บล็อก/รายงานบัญชี และบอกผู้ใหญ่ที่ไว้ใจได้ อย่าตอบโต้ด้วยการเผยแพร่ข้อมูลส่วนตัวหรือชวนคนไปรุมแกล้งกลับ</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="lesson" style="margin-top:16px">
+        <span class="tag"><span class="number">ม.3</span> แอป IoT ข้อมูล สื่อ และกฎหมาย</span>
+        <h3>ใช้ความรู้ตัดสินใจในสถานการณ์จริง</h3>
+        <details class="case-file">
+          <summary>Design Thinking: จากเข้าใจผู้ใช้ไปถึงการทดสอบ</summary>
+          <div class="case-content">
+            <p>ลำดับคือ <strong>Empathize → Define → Ideate → Prototype → Test</strong> สัมภาษณ์ผู้ใช้ก่อน จากนั้นสรุปปัญหา คิดหลายแนวทาง ทำต้นแบบ แล้วให้ผู้ใช้ทดลอง</p>
+            <p>ถ้าทดสอบแอปแล้วตัวหนังสือเล็กเกินไป ให้ปรับต้นแบบและทดสอบใหม่ ถ้าแอปคำนวณ BMI แล้วค้างเมื่อส่วนสูงเป็น 0 ให้ตรวจข้อมูลขอบเขตก่อนคำนวณและแสดงข้อความแนะนำ แทนการหารด้วยศูนย์</p>
+            <div class="case-callout">ข้อเสนอแนะจากผู้ใช้ไม่ใช่ความล้มเหลว แต่เป็นข้อมูลที่ช่วยปรับงานให้ตรงความต้องการ</div>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>เลือกเซนเซอร์และตัวขับเร้าให้ตรงงาน</summary>
+          <div class="case-content">
+            <div class="table-wrap"><table><thead><tr><th>สถานการณ์</th><th>ส่วนรับรู้/ลงมือ</th><th>เหตุผล</th></tr></thead><tbody>
+              <tr><td>ไฟถนนเปิดเมื่อมืด</td><td>LDR</td><td>ตรวจความเข้มแสง</td></tr>
+              <tr><td>ควบคุมอากาศในฟาร์มเห็ด</td><td>DHT11 / DHT22</td><td>วัดอุณหภูมิและความชื้นในอากาศ</td></tr>
+              <tr><td>เตือนรถถอยใกล้กำแพง</td><td>Ultrasonic</td><td>วัดระยะห่าง</td></tr>
+              <tr><td>ประตูเปิดหลังตรวจบัตร</td><td>มอเตอร์หรือกลอนไฟฟ้า</td><td>Actuator แปลงคำสั่งให้ประตูขยับ</td></tr>
+            </tbody></table></div>
+            <p>จำหน้าที่ให้ชัด: <strong>เซนเซอร์รับรู้ → ไมโครคอนโทรลเลอร์ตัดสินใจ → ตัวขับเร้าลงมือ</strong> เครือข่ายหรือแอปอาจช่วยส่งและแสดงข้อมูล</p>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>ข้อมูลที่มีค่าสุดโต่ง: ทำไมมัธยฐานอาจเหมาะกว่าค่าเฉลี่ย</summary>
+          <div class="case-content">
+            <p>ค่าขนม 5 คน: <code>40, 45, 50, 55, 500</code> ค่า 500 สูงกว่าค่าอื่นมาก จึงดึงค่าเฉลี่ยขึ้น</p>
+            <div class="table-wrap"><table><thead><tr><th>วิธี</th><th>คำนวณ</th><th>ผล</th></tr></thead><tbody>
+              <tr><td>ค่าเฉลี่ย</td><td>(40 + 45 + 50 + 55 + 500) ÷ 5</td><td>138 บาท</td></tr>
+              <tr><td>มัธยฐาน</td><td>เรียงแล้วเลือกค่ากลาง</td><td>50 บาท</td></tr>
+            </tbody></table></div>
+            <p>ถ้าต้องการสื่อว่า “คนส่วนใหญ่ได้ประมาณเท่าไร” มัธยฐาน 50 บาทสะท้อนกลุ่มกลางได้ดีกว่า เพราะไม่ถูกค่าที่สูงผิดปกติดึงมากนัก</p>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>เลือกกราฟ COUNT และระวังการนำเสนอที่ชวนเข้าใจผิด</summary>
+          <div class="case-content">
+            <ul>
+              <li>เทียบคะแนนโหวตผู้สมัคร → แผนภูมิแท่ง</li>
+              <li>ตรวจว่าชั่วโมงอ่านหนังสือเกี่ยวข้องกับคะแนนสอบไหม → แผนภาพการกระจาย (scatter plot)</li>
+              <li>ในเซลล์ 5, “ขาด”, ว่าง, 7, 9, 3 สูตร <code>=COUNT(A1:A6)</code> นับเฉพาะตัวเลข จึงได้ 4</li>
+            </ul>
+            <p>กราฟแท่งควรดูจุดเริ่มแกนด้วย ถ้ายอด 96 กับ 99 แต่ตัดแกนให้เริ่มที่ 95 ความต่าง 3 หน่วยจะดูใหญ่ผิดสัดส่วน ควรแสดงสเกลอย่างตรงไปตรงมา</p>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>ตรวจข่าวปลอมและคลิป Deepfake ก่อนเชื่อหรือโอนเงิน</summary>
+          <div class="case-content">
+            <p>คลิปที่หน้าตาและเสียงเหมือนคนดังไม่ได้พิสูจน์ว่าเป็นคลิปจริง โดยเฉพาะคำชวนลงทุนที่รับประกันผลตอบแทนสูง ให้ตรวจบัญชีและประกาศจากช่องทางทางการ ติดต่อองค์กรผ่านข้อมูลที่ค้นหาเอง และอย่าโอนเงินตามลิงก์หรือคำเร่งเร้า</p>
+            <p>ตรวจวันเผยแพร่ แหล่งต้นทาง ผู้เชี่ยวชาญ และสำนักข่าวอิสระหลายแห่ง สังเกตว่าคลิปมีบริบทครบหรือไม่ แต่จำไว้ว่าความผิดปกติของภาพ/เสียงเพียงอย่างเดียวไม่ได้ยืนยันแน่ชัดว่าเป็น Deepfake</p>
+          </div>
+        </details>
+        <details class="case-file">
+          <summary>แยกเหตุผลวิบัติและเลือกการกระทำที่เคารพสิทธิ</summary>
+          <div class="case-content">
+            <ul>
+              <li>“ไม่ฟังข้อเสนอปลูกต้นไม้ เพราะคนพูดแต่งตัวไม่เรียบร้อย” → โจมตีตัวบุคคล แทนการพิจารณาเนื้อหา</li>
+              <li>“กินร้านนี้ครั้งเดียวไม่อร่อย เมนูทุกอย่างต้องแย่” → สรุปเกินเหตุจากตัวอย่างเดียว</li>
+              <li>“หนังสือถูกทุกเรื่อง เพราะหนังสือเขียนว่าถูกทุกเรื่อง” → เหตุผลวงกลม</li>
+              <li>เปลี่ยนคำว่า “ลดการบ้านบ้าง” ให้กลายเป็น “ไม่ต้องเรียนเลย” แล้วโจมตี → บิดเบือนข้อโต้แย้ง (Straw man)</li>
+            </ul>
+            <p>อย่าให้เช่าหรือยืมบัญชีธนาคารแก่คนอื่น แม้เสนอเงิน เพราะบัญชีอาจถูกใช้รับ/โอนเงินผิดกฎหมาย หากมีคนขอ ให้ปฏิเสธ เก็บข้อความ และปรึกษาผู้ปกครองหรือธนาคาร</p>
+            <p>ก่อนใช้รูปนักเรียนเพื่อประชาสัมพันธ์ ต้องตรวจวัตถุประสงค์ ฐานการใช้ข้อมูล และขั้นตอนขออนุญาต/ความยินยอมที่เหมาะสมกับกรณีและกฎหมายที่ใช้ ไม่ควรคิดว่าโรงเรียนถ่ายรูปเองแล้วนำไปใช้ได้ทุกวัตถุประสงค์</p>
+            <p>ซอฟต์แวร์แคร็กอาจละเมิดสิทธิและแฝงมัลแวร์ ส่วนการยกคลิปสั้นเพื่อการวิจารณ์หรือรายงานข่าวก็ไม่ได้รับยกเว้นโดยอัตโนมัติ ต้องพิจารณาปริมาณ วัตถุประสงค์ ผลกระทบ และเงื่อนไขกฎหมาย/ใบอนุญาต</p>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="wrapup-title">
+      <div class="section-heading">
+        <div><div class="section-kicker">ทบทวนแนวคิด</div><h2 id="wrapup-title">ทุกเรื่องเชื่อมโยงกัน</h2></div>
+        <p>ตั้งแต่เข้าใจปัญหา ไปจนถึงเขียนโปรแกรม ประมวลผลข้อมูล และใช้เทคโนโลยีอย่างรับผิดชอบ</p>
+      </div>
+      <div class="grid-3">
+        <article class="card"><span class="tag">คิด</span><h3>แบ่งปัญหาและวางขั้นตอน</h3><p>คิดให้ชัดว่ารับข้อมูลอะไร ต้องทำอะไร และต้องการผลลัพธ์แบบไหน</p></article>
+        <article class="card"><span class="tag">ลงมือ</span><h3>ใช้ตรรกะและโค้ด</h3><p>ตัวแปรเก็บค่า เงื่อนไขเลือกทาง ลูปทำซ้ำ ฟังก์ชันและลิสต์จัดโค้ดกับข้อมูล</p></article>
+        <article class="card"><span class="tag">รับผิดชอบ</span><h3>ตรวจข้อมูลและเคารพสิทธิ</h3><p>เลือกแหล่งข้อมูลที่น่าเชื่อถือ รักษาความเป็นส่วนตัว และเคารพลิขสิทธิ์</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><p>ห้องเรียนวิทยาการคำนวณ · เรียนรู้ด้วยการอ่าน ทดลอง และสังเกตผล · ไม่มีแบบทดสอบ</p></div></footer>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const setOutput = (element, message, isError = false) => {
+      element.textContent = message;
+      element.classList.toggle("error", isError);
+    };
+
+    const flowNodes = [];
+    let draggedFlowIndex = null;
+    let nextFlowId = 0;
+    const flowTypes = {
+      input: { title: "รับข้อมูล", shape: "input-output" },
+      process: { title: "ประมวลผล", shape: "process" },
+      decision: { title: "ตัดสินใจ", shape: "decision" },
+      output: { title: "แสดงผล", shape: "input-output" }
+    };
+    const addFlowNode = (type, label, index = flowNodes.length) => {
+      flowNodes.splice(index, 0, { id: nextFlowId++, type, label });
+    };
+    const createFlowElement = (tagName, className, text) => {
+      const element = document.createElement(tagName);
+      if (className) element.className = className;
+      if (text !== undefined) element.textContent = text;
+      return element;
+    };
+    const renderFlow = () => {
+      const list = $("#flow-step-list");
+      const preview = $("#flow-preview");
+      list.replaceChildren();
+      preview.replaceChildren();
+      list.append(createFlowElement("p", "flow-panel-title", "รายการขั้นตอน · ลากเพื่อเรียงลำดับ"));
+
+      const fixedSteps = [
+        { type: "start", label: "เริ่มต้น" },
+        ...flowNodes,
+        { type: "end", label: "สิ้นสุด" }
+      ];
+      fixedSteps.forEach((step, index) => {
+        const isFixed = step.type === "start" || step.type === "end";
+        const row = createFlowElement("div", "flow-step-row");
+        if (!isFixed) {
+          row.draggable = true;
+          row.dataset.flowId = String(step.id);
+        }
+        const name = createFlowElement("span", "flow-step-name");
+        const strong = createFlowElement("strong", "", isFixed ? (index === 0 ? "เริ่มต้น" : "สิ้นสุด") : flowTypes[step.type].title);
+        name.append(strong);
+        if (!isFixed) name.append(document.createTextNode(` · ${step.label}`));
+        row.append(name);
+        if (!isFixed) {
+          const nodeIndex = flowNodes.findIndex((node) => node.id === step.id);
+          [
+            { action: "up", text: "↑", label: `เลื่อน ${step.label} ขึ้น`, disabled: nodeIndex === 0 },
+            { action: "down", text: "↓", label: `เลื่อน ${step.label} ลง`, disabled: nodeIndex === flowNodes.length - 1 },
+            { action: "delete", text: "×", label: `ลบ ${step.label}`, className: "flow-delete" }
+          ].forEach((config) => {
+            const button = createFlowElement("button", config.className || "", config.text);
+            button.type = "button";
+            button.dataset.flowAction = config.action;
+            button.dataset.flowId = String(step.id);
+            button.setAttribute("aria-label", config.label);
+            if (config.disabled) button.disabled = true;
+            row.append(button);
+          });
+        }
+        list.append(row);
+
+        const shape = isFixed ? "terminal" : flowTypes[step.type].shape;
+        preview.append(createFlowElement("div", "flow-node " + shape, isFixed ? step.label : `${flowTypes[step.type].title}: ${step.label}`));
+        if (index < fixedSteps.length - 1) {
+          if (!isFixed && step.type === "decision") {
+            preview.append(createFlowElement("div", "flow-connector-label", "ใช่ / ไม่ใช่ · เลือกทางตามเงื่อนไข"));
+          }
+          preview.append(createFlowElement("div", "flow-connector"));
+        }
+      });
+    };
+    const loadFlowPreset = (preset) => {
+      flowNodes.splice(0, flowNodes.length);
+      const examples = {
+        pass: [
+          ["input", "รับคะแนน"],
+          ["decision", "คะแนน >= 50 ?"],
+          ["process", "เลือกผล: ผ่าน / ไม่ผ่าน"],
+          ["output", "แสดงผล"]
+        ],
+        area: [
+          ["input", "รับความกว้างและความยาว"],
+          ["process", "พื้นที่ = กว้าง × ยาว"],
+          ["output", "แสดงค่าพื้นที่"]
+        ]
+      };
+      (examples[preset] || []).forEach(([type, label]) => addFlowNode(type, label));
+      renderFlow();
+    };
+
+    $("#flow-add").addEventListener("click", () => {
+      const type = $("#flow-type").value;
+      const label = $("#flow-label").value.trim();
+      if (!label) {
+        $("#flow-label").focus();
+        return;
+      }
+      addFlowNode(type, label);
+      $("#flow-label").value = "";
+      renderFlow();
+    });
+    $("#flow-label").addEventListener("keydown", (event) => {
+      if (event.key === "Enter") $("#flow-add").click();
+    });
+    $("#flow-step-list").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-flow-action]");
+      if (!button) return;
+      const index = flowNodes.findIndex((node) => node.id === Number(button.dataset.flowId));
+      if (index < 0) return;
+      if (button.dataset.flowAction === "delete") flowNodes.splice(index, 1);
+      if (button.dataset.flowAction === "up" && index > 0) [flowNodes[index - 1], flowNodes[index]] = [flowNodes[index], flowNodes[index - 1]];
+      if (button.dataset.flowAction === "down" && index < flowNodes.length - 1) [flowNodes[index + 1], flowNodes[index]] = [flowNodes[index], flowNodes[index + 1]];
+      renderFlow();
+    });
+    $("#flow-step-list").addEventListener("dragstart", (event) => {
+      const row = event.target.closest(".flow-step-row[draggable='true']");
+      if (!row) return;
+      draggedFlowIndex = flowNodes.findIndex((node) => node.id === Number(row.dataset.flowId));
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", String(draggedFlowIndex));
+    });
+    $("#flow-step-list").addEventListener("dragover", (event) => {
+      if (event.target.closest(".flow-step-row[draggable='true']")) event.preventDefault();
+    });
+    $("#flow-step-list").addEventListener("drop", (event) => {
+      const target = event.target.closest(".flow-step-row[draggable='true']");
+      if (!target || draggedFlowIndex === null) return;
+      event.preventDefault();
+      const targetIndex = flowNodes.findIndex((node) => node.id === Number(target.dataset.flowId));
+      if (targetIndex >= 0 && targetIndex !== draggedFlowIndex) {
+        const [moved] = flowNodes.splice(draggedFlowIndex, 1);
+        const targetBounds = target.getBoundingClientRect();
+        let insertionIndex = targetIndex + (event.clientY >= targetBounds.top + targetBounds.height / 2 ? 1 : 0);
+        if (draggedFlowIndex < insertionIndex) insertionIndex -= 1;
+        if (insertionIndex === draggedFlowIndex) insertionIndex = targetIndex;
+        flowNodes.splice(insertionIndex, 0, moved);
+        renderFlow();
+      }
+      draggedFlowIndex = null;
+    });
+    $("#flow-step-list").addEventListener("dragend", () => { draggedFlowIndex = null; });
+    document.querySelectorAll("[data-flow-preset]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const preset = button.dataset.flowPreset;
+        if (preset === "clear") {
+          flowNodes.splice(0, flowNodes.length);
+          renderFlow();
+          return;
+        }
+        loadFlowPreset(preset);
+      });
+    });
+    loadFlowPreset("pass");
+
+    const searchTargetInput = $("#search-target");
+    const searchState = { target: 73, low: 1, high: 100, rounds: 0, finished: false, lastGuess: 50 };
+    const updateSearchDisplay = (message) => {
+      $("#search-low").textContent = `ช่วงล่าง: ${searchState.low}`;
+      $("#search-high").textContent = `ช่วงบน: ${searchState.high}`;
+      const left = ((searchState.low - 1) / 100) * 100;
+      const width = ((searchState.high - searchState.low + 1) / 100) * 100;
+      $("#search-range").style.left = `${left}%`;
+      $("#search-range").style.width = `${width}%`;
+      $("#search-guess").style.left = `${((searchState.lastGuess - 1) / 99) * 100}%`;
+      setOutput($("#search-output"), message);
+      $("#search-step").disabled = searchState.finished;
+    };
+    const resetBinarySearch = () => {
+      const target = Number(searchTargetInput.value);
+      if (searchTargetInput.value.trim() === "" || !Number.isInteger(target) || target < 1 || target > 100) {
+        searchState.finished = true;
+        $("#search-step").disabled = true;
+        setOutput($("#search-output"), "ใส่จำนวนเต็มตั้งแต่ 1 ถึง 100 แล้วจึงเริ่มได้", true);
+        return;
+      }
+      Object.assign(searchState, { target, low: 1, high: 100, rounds: 0, finished: false, lastGuess: 50 });
+      updateSearchDisplay("เริ่มค้นจากช่วง 1–100 ค่ากลางรอบแรกคือ 50");
+    };
+    $("#search-step").addEventListener("click", () => {
+      if (searchState.finished) return;
+      const guess = Math.floor((searchState.low + searchState.high) / 2);
+      searchState.lastGuess = guess;
+      searchState.rounds += 1;
+      if (guess === searchState.target) {
+        searchState.low = guess;
+        searchState.high = guess;
+        searchState.finished = true;
+        updateSearchDisplay(`รอบที่ ${searchState.rounds}: พบ ${guess} แล้ว แบ่งช่วงจนเหลือค่าเดียว`);
+      } else if (guess < searchState.target) {
+        searchState.low = guess + 1;
+        updateSearchDisplay(`รอบที่ ${searchState.rounds}: ค่ากลาง ${guess} น้อยกว่าเลขที่ซ่อนไว้ จึงตัดช่วง ${guess} ลงไป`);
+      } else {
+        searchState.high = guess - 1;
+        updateSearchDisplay(`รอบที่ ${searchState.rounds}: ค่ากลาง ${guess} มากกว่าเลขที่ซ่อนไว้ จึงตัดช่วง ${guess} ขึ้นไป`);
+      }
+    });
+    $("#search-reset").addEventListener("click", resetBinarySearch);
+    searchTargetInput.addEventListener("change", resetBinarySearch);
+    resetBinarySearch();
+
+    $("#leap-check").addEventListener("click", () => {
+      const input = $("#leap-year");
+      const year = Number(input.value);
+      if (input.value.trim() === "" || !Number.isInteger(year) || year < 1 || year > 9999) {
+        setOutput($("#leap-output"), "ใส่จำนวนเต็มปีตั้งแต่ 1 ถึง 9999", true);
+        return;
+      }
+      let explanation;
+      if (year % 400 === 0) {
+        explanation = `${year} หาร 400 ลงตัว จึงเป็นปีอธิกสุรทิน (กฎข้อยกเว้นของปีที่หาร 100 ลงตัว)`;
+      } else if (year % 100 === 0) {
+        explanation = `${year} หาร 100 ลงตัวแต่หาร 400 ไม่ลงตัว จึงไม่เป็นปีอธิกสุรทิน`;
+      } else if (year % 4 === 0) {
+        explanation = `${year} หาร 4 ลงตัวและไม่ได้เป็นปีที่หาร 100 ลงตัว จึงเป็นปีอธิกสุรทิน`;
+      } else {
+        explanation = `${year} หาร 4 ไม่ลงตัว จึงไม่เป็นปีอธิกสุรทิน`;
+      }
+      setOutput($("#leap-output"), explanation);
+    });
+
+    const arithmeticInputs = ["#arith-a", "#arith-b", "#arith-op"].map($);
+    const arithmeticOutput = $("#arith-output");
+    const calculateArithmetic = () => {
+      const [leftInput, rightInput, operation] = arithmeticInputs;
+      const left = Number(leftInput.value);
+      const right = Number(rightInput.value);
+      if (leftInput.value.trim() === "" || rightInput.value.trim() === "" || !Number.isFinite(left) || !Number.isFinite(right)) {
+        setOutput(arithmeticOutput, "กรุณาใส่ตัวเลขทั้งสองช่อง", true);
+        return;
+      }
+      if ((operation.value === "/" || operation.value === "//" || operation.value === "%") && right === 0) {
+        setOutput(arithmeticOutput, "หารด้วยศูนย์ไม่ได้ ลองเปลี่ยนตัวหารเป็นค่าอื่น", true);
+        return;
+      }
+      if (operation.value === "**" && Math.abs(right) > 100) {
+        setOutput(arithmeticOutput, "เลขชี้กำลังใหญ่เกินไปสำหรับตัวอย่างนี้", true);
+        return;
+      }
+      const actions = {
+        "+": () => left + right,
+        "-": () => left - right,
+        "*": () => left * right,
+        "/": () => left / right,
+        "//": () => Math.floor(left / right),
+        "%": () => left % right,
+        "**": () => left ** right
+      };
+      const result = actions[operation.value]();
+      if (!Number.isFinite(result)) {
+        setOutput(arithmeticOutput, "ผลลัพธ์มีขนาดใหญ่เกินไป ลองใช้ตัวเลขที่เล็กลง", true);
+        return;
+      }
+      const symbol = operation.value === "*" ? "×" : operation.value;
+      setOutput(arithmeticOutput, `${left} ${symbol} ${right} = ${result}`);
+    };
+    $("#arith-run").addEventListener("click", calculateArithmetic);
+
+    const truthValues = { A: true, B: true };
+    const updateTruth = () => {
+      const [a, b] = [truthValues.A, truthValues.B];
+      $("#truth-output").innerHTML = `A and B = <strong>${a && b}</strong><br>A or B = <strong>${a || b}</strong><br>not A = <strong>${!a}</strong>`;
+      document.querySelectorAll("[data-truth]").forEach((button) => {
+        const key = button.dataset.truth;
+        button.textContent = `${key} = ${truthValues[key]}`;
+        button.setAttribute("aria-pressed", String(truthValues[key]));
+      });
+    };
+    document.querySelectorAll("[data-truth]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const key = button.dataset.truth;
+        truthValues[key] = !truthValues[key];
+        updateTruth();
+      });
+    });
+
+    const scoreRange = $("#score-range");
+    const updateScore = () => {
+      const score = Number(scoreRange.value);
+      const message = score >= 80 ? "ดีมาก" : score >= 70 ? "ดี" : "ฝึกเพิ่ม";
+      $("#score-value").textContent = score;
+      setOutput($("#score-output"), `เมื่อคะแนนเป็น ${score} โปรแกรมจะเลือกทาง “${message}”`);
+    };
+    scoreRange.addEventListener("input", updateScore);
+
+    $("#range-run").addEventListener("click", () => {
+      const start = Number($("#range-start").value);
+      const stop = Number($("#range-stop").value);
+      const step = Number($("#range-step").value);
+      const target = $("#range-output");
+      target.replaceChildren();
+      if (![start, stop, step].every(Number.isInteger) || step === 0) {
+        const message = document.createElement("span");
+        message.textContent = "ใส่จำนวนเต็ม และระยะก้าวห้ามเป็น 0";
+        target.append(message);
+        return;
+      }
+      if ((start < stop && step < 0) || (start > stop && step > 0)) {
+        const message = document.createElement("span");
+        message.textContent = "ทิศทางระยะก้าวไม่ตรงกับจุดเริ่มและจุดหยุด";
+        target.append(message);
+        return;
+      }
+      const values = [];
+      for (let value = start; step > 0 ? value < stop : value > stop; value += step) {
+        values.push(value);
+        if (values.length > 40) break;
+      }
+      if (values.length === 0) {
+        const message = document.createElement("span");
+        message.textContent = "ไม่มีรอบที่ทำงาน เพราะเริ่มถึงหรือเลยจุดหยุดแล้ว";
+        target.append(message);
+        return;
+      }
+      values.forEach((value) => {
+        const chip = document.createElement("span");
+        chip.textContent = value;
+        target.append(chip);
+      });
+      if (values.length === 40) {
+        const note = document.createElement("span");
+        note.textContent = "แสดงไม่เกิน 40 ค่า";
+        target.append(note);
+      }
+    });
+
+    $("#area-run").addEventListener("click", () => {
+      const width = Number($("#area-width").value);
+      const height = Number($("#area-height").value);
+      if ($("#area-width").value.trim() === "" || $("#area-height").value.trim() === "" || !Number.isFinite(width) || !Number.isFinite(height) || width < 0 || height < 0) {
+        setOutput($("#area-output"), "กรุณาใส่ความกว้างและความสูงเป็นเลขตั้งแต่ 0 ขึ้นไป", true);
+        return;
+      }
+      setOutput($("#area-output"), `area(${width}, ${height}) ส่งค่ากลับมาเป็น ${width * height} ตารางหน่วย`);
+    });
+
+    let listValues = [5, 2, 8, 1];
+    const parseListInput = () => {
+      const raw = $("#list-input").value.trim();
+      if (!raw) return [];
+      const values = raw.split(",").map((part) => part.trim());
+      if (values.some((part) => part === "" || !Number.isFinite(Number(part)))) return null;
+      return values.map(Number);
+    };
+    const renderList = () => {
+      const display = $("#list-display");
+      display.replaceChildren();
+      listValues.forEach((value, index) => {
+        const item = document.createElement("span");
+        item.className = "list-item";
+        item.append(document.createTextNode(String(value)));
+        const position = document.createElement("small");
+        position.textContent = `[${index}]`;
+        item.append(position);
+        display.append(item);
+      });
+      $("#list-input").value = listValues.join(", ");
+      const lastIndex = listValues.length ? listValues.length - 1 : "ไม่มี";
+      setOutput($("#list-output"), `ลิสต์มี ${listValues.length} รายการ ตำแหน่งสุดท้ายคือ [${lastIndex}]`);
+    };
+    const syncList = () => {
+      const parsed = parseListInput();
+      if (parsed === null) {
+        setOutput($("#list-output"), "กรุณาใส่ตัวเลขคั่นด้วยจุลภาค เช่น 5, 2, 8", true);
+        return false;
+      }
+      listValues = parsed;
+      return true;
+    };
+    $("#list-input").addEventListener("change", () => { if (syncList()) renderList(); });
+    $("#list-append").addEventListener("click", () => {
+      if (!syncList()) return;
+      const raw = $("#list-value").value.trim();
+      if (raw === "" || !Number.isFinite(Number(raw))) {
+        setOutput($("#list-output"), "ใส่ตัวเลขที่ต้องการเพิ่มก่อน", true);
+        return;
+      }
+      listValues.push(Number(raw));
+      renderList();
+    });
+    $("#list-remove").addEventListener("click", () => {
+      if (!syncList()) return;
+      const raw = $("#list-value").value.trim();
+      if (raw === "" || !Number.isFinite(Number(raw))) {
+        setOutput($("#list-output"), "ใส่ตัวเลขที่ต้องการลบก่อน", true);
+        return;
+      }
+      const index = listValues.indexOf(Number(raw));
+      if (index < 0) {
+        setOutput($("#list-output"), `ไม่พบค่า ${raw} ในลิสต์`, true);
+        return;
+      }
+      listValues.splice(index, 1);
+      renderList();
+    });
+    $("#list-sort").addEventListener("click", () => {
+      if (!syncList()) return;
+      listValues.sort((a, b) => a - b);
+      renderList();
+    });
+    $("#list-reverse").addEventListener("click", () => {
+      if (!syncList()) return;
+      listValues.reverse();
+      renderList();
+    });
+
+    const renderBits = (number) => {
+      const bits = number.toString(2).padStart(8, "0");
+      const powers = [128, 64, 32, 16, 8, 4, 2, 1];
+      const container = $("#decimal-bits");
+      container.replaceChildren();
+      [...bits].forEach((bit, index) => {
+        const chip = document.createElement("span");
+        chip.className = "bit-chip";
+        const value = document.createElement("b");
+        value.textContent = bit;
+        const place = document.createElement("small");
+        place.textContent = `${bit === "1" ? powers[index] : "0"}`;
+        chip.append(value, place);
+        container.append(chip);
+      });
+      $("#decimal-output").innerHTML = `${number}₁₀ = <strong>${bits}₂</strong>`;
+    };
+    $("#decimal-run").addEventListener("click", () => {
+      const input = $("#decimal-input");
+      const number = Number(input.value);
+      if (input.value.trim() === "" || !Number.isInteger(number) || number < 0 || number > 255) {
+        setOutput($("#decimal-output"), "ใส่จำนวนเต็มตั้งแต่ 0 ถึง 255", true);
+        $("#decimal-bits").replaceChildren();
+        return;
+      }
+      renderBits(number);
+    });
+    const renderBinary = () => {
+      const input = $("#binary-input");
+      const bits = input.value.trim();
+      if (!/^[01]{1,8}$/.test(bits)) {
+        setOutput($("#binary-output"), "ใส่เฉพาะ 0 หรือ 1 จำนวน 1–8 หลัก", true);
+        return;
+      }
+      const decimal = parseInt(bits, 2);
+      const included = [...bits].reverse().flatMap((bit, index) => bit === "1" ? [2 ** index] : []);
+      setOutput($("#binary-output"), `${bits}₂ = ${decimal}₁₀${included.length ? ` (${included.join(" + ")})` : " (ทุกหลักเป็น 0)"}`);
+    };
+    $("#binary-input").addEventListener("input", renderBinary);
+    $("#decimal-run").click();
+
+    const designSteps = [
+      ["Empathize · เข้าใจผู้ใช้", "สังเกตหรือสัมภาษณ์ว่าใครกำลังเจอปัญหาอะไร และเขาต้องการอะไร อย่าเพิ่งเดาคำตอบแทนผู้ใช้."],
+      ["Define · กำหนดปัญหา", "สรุปให้ชัดว่าใครมีปัญหาอะไร และอยากได้ผลลัพธ์แบบไหน การนิยามปัญหาดีช่วยไม่ให้สร้างสิ่งที่ไม่จำเป็น."],
+      ["Ideate · คิดแนวทาง", "ระดมวิธีแก้หลายแบบก่อน แล้วค่อยเลือกวิธีที่เหมาะกับผู้ใช้ เวลา และทรัพยากร."],
+      ["Prototype · สร้างต้นแบบ", "ทำตัวอย่างง่าย ๆ เช่น วาดหน้าจอแอปบนกระดาษ เพื่อให้เห็นภาพและปรับได้เร็ว."],
+      ["Test · ทดลองกับผู้ใช้", "ให้ผู้ใช้ลองต้นแบบ สังเกตจุดที่สับสน แล้วนำข้อเสนอแนะไปปรับ ซึ่งอาจย้อนกลับไปกำหนดปัญหาใหม่ได้."]
+    ];
+    document.querySelectorAll("[data-design]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const index = Number(button.dataset.design);
+        document.querySelectorAll("[data-design]").forEach((tab) => tab.setAttribute("aria-selected", String(tab === button)));
+        const detail = $("#design-detail");
+        detail.replaceChildren();
+        const heading = document.createElement("h4");
+        heading.textContent = designSteps[index][0];
+        const paragraph = document.createElement("p");
+        paragraph.textContent = designSteps[index][1];
+        detail.append(heading, paragraph);
+      });
+    });
+
+    const updatePump = () => {
+      const moisture = Number($("#soil-value").value);
+      const threshold = Number($("#soil-threshold").value);
+      $("#soil-label").textContent = `${moisture}%`;
+      $("#threshold-label").textContent = `${threshold}%`;
+      $("#soil-gauge").style.width = `${moisture}%`;
+      const pumpOn = moisture < threshold;
+      const status = document.createElement("span");
+      status.className = `status-pill${pumpOn ? "" : " off"}`;
+      status.textContent = pumpOn ? "● ปั๊มน้ำกำลังทำงาน" : "● ปั๊มน้ำหยุดทำงาน";
+      $("#pump-status").replaceChildren(status);
+      $("#pump-explanation").textContent = pumpOn
+        ? `เซนเซอร์อ่านได้ ${moisture}% ซึ่งต่ำกว่าค่าที่ตั้งไว้ ${threshold}% จึงสั่งเปิดปั๊มน้ำ`
+        : `เซนเซอร์อ่านได้ ${moisture}% ซึ่งไม่ต่ำกว่าค่าที่ตั้งไว้ ${threshold}% ปั๊มน้ำจึงหยุด`;
+    };
+    $("#soil-value").addEventListener("input", updatePump);
+    $("#soil-threshold").addEventListener("input", updatePump);
+
+    const calculateStats = () => {
+      const raw = $("#stats-input").value.trim();
+      const parts = raw.split(",").map((part) => part.trim());
+      if (!raw || parts.some((part) => part === "" || !Number.isFinite(Number(part)))) {
+        setOutput($("#stats-output"), "ใส่ตัวเลขอย่างน้อยหนึ่งค่า และคั่นแต่ละค่าด้วยจุลภาค", true);
+        $("#stats-chart").replaceChildren();
+        return;
+      }
+      const values = parts.map(Number);
+      if (values.length > 20) {
+        setOutput($("#stats-output"), "ตัวอย่างนี้รองรับไม่เกิน 20 ค่า เพื่อให้อ่านกราฟได้ง่าย", true);
+        $("#stats-chart").replaceChildren();
+        return;
+      }
+      const sorted = [...values].sort((a, b) => a - b);
+      const mean = values.reduce((total, value) => total + value, 0) / values.length;
+      const middle = Math.floor(sorted.length / 2);
+      const median = sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+      const counts = new Map();
+      values.forEach((value) => counts.set(value, (counts.get(value) || 0) + 1));
+      const maxCount = Math.max(...counts.values());
+      const modes = [...counts].filter(([, count]) => count === maxCount).map(([value]) => value);
+      const range = sorted[sorted.length - 1] - sorted[0];
+      const modeText = maxCount === 1 ? "ไม่มีค่าซ้ำ" : modes.join(", ");
+      setOutput($("#stats-output"), `ค่าเฉลี่ย ${Number(mean.toFixed(2))} · มัธยฐาน ${median} · ฐานนิยม ${modeText} · พิสัย ${range}`);
+      const chart = $("#stats-chart");
+      chart.replaceChildren();
+      const maxValue = Math.max(...values.map((value) => Math.abs(value)), 1);
+      values.forEach((value, index) => {
+        const row = document.createElement("div");
+        row.className = "bar-row";
+        const label = document.createElement("span");
+        label.textContent = `ค่า ${index + 1}`;
+        const track = document.createElement("span");
+        track.className = "bar-track";
+        const fill = document.createElement("span");
+        fill.className = "bar-fill";
+        fill.style.width = `${Math.max(3, Math.abs(value) / maxValue * 100)}%`;
+        track.append(fill);
+        const number = document.createElement("strong");
+        number.textContent = String(value);
+        row.append(label, track, number);
+        chart.append(row);
+      });
+    };
+    $("#stats-run").addEventListener("click", calculateStats);
+  </script>
+</body>
+</html>
