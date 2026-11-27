@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b50">
+  <meta name="description" content="ข้อสอบวิทยาการคำนวณ ม.1–ม.3 ชุดใหม่ 100 ข้อ พร้อมจับเวลา 40 นาที">
+  <title>ข้อสอบวิทยาการคำนวณ · 100 ข้อ 40 นาที</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b3a;
+      --muted: #607583;
+      --paper: #fff;
+      --canvas: #f5f7f5;
+      --line: #dce5e4;
+      --navy: #123b50;
+      --teal: #087e78;
+      --mint: #e4f5ef;
+      --yellow: #f1bd4b;
+      --red: #b94c3e;
+      --page: 1050px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.7 "Segoe UI", Tahoma, sans-serif; }
+    button { font: inherit; cursor: pointer; }
+    .wrap { width: min(var(--page), calc(100% - 34px)); margin-inline: auto; }
+    .topbar { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.94); backdrop-filter: blur(12px); }
+    .nav { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { color: var(--navy); font-size: 14px; font-weight: 850; }
+    .back-link { color: var(--teal); font-size: 13px; font-weight: 750; }
+    main { padding-block: 35px 75px; }
+    .hero { padding: clamp(24px, 5vw, 48px); border-radius: 16px; background: radial-gradient(ellipse at 86% 0, rgba(241,189,75,.25), transparent 30%), linear-gradient(120deg,#123b50,#17677a); color: white; }
+    .eyebrow { color: #b7ead8; font-size: 11px; font-weight: 850; letter-spacing: .14em; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 9px 0 10px; font-size: clamp(31px,6vw,48px); line-height: 1.16; }
+    .hero p { max-width: 720px; margin-bottom: 0; color: #d9e8e8; }
+    .panel { margin-top: 18px; padding: clamp(18px,4vw,30px); border: 1px solid var(--line); border-radius: 13px; background: var(--paper); box-shadow: 0 12px 32px rgba(27,55,62,.06); }
+    .start-card { text-align: center; }
+    .start-card h2 { margin-bottom: 5px; color: var(--navy); font-size: 25px; }
+    .start-card p { color: var(--muted); }
+    .features { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 22px; }
+    .feature { padding: 6px 11px; border-radius: 999px; background: #edf5f2; color: #315564; font-size: 12px; font-weight: 750; }
+    .button { min-height: 43px; padding: 8px 17px; border: 0; border-radius: 7px; background: var(--teal); color: white; font-weight: 800; }
+    .button:hover { background: #066a65; }
+    .button-secondary { border: 1px solid var(--line); background: white; color: var(--navy); }
+    .button-secondary:hover { background: #f0f7f5; }
+    .button:focus-visible, .choice:focus-visible, .question-nav button:focus-visible, a:focus-visible { outline: 3px solid rgba(8,126,120,.32); outline-offset: 2px; }
+    .hidden { display: none !important; }
+    .exam-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .progress-copy { color: var(--muted); font-size: 13px; font-weight: 750; }
+    .timer { min-width: 112px; padding: 7px 13px; border: 1px solid #cce5dd; border-radius: 8px; background: var(--mint); color: #125946; font: 850 22px/1.4 Consolas, monospace; text-align: center; }
+    .timer.warning { border-color: #efc5bb; background: #fff0ec; color: var(--red); }
+    .progress-track { height: 8px; overflow: hidden; margin-top: 13px; border-radius: 99px; background: #e9eeee; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--teal); transition: width .2s ease; }
+    .exam-layout { display: grid; grid-template-columns: minmax(0,1fr) 225px; align-items: start; gap: 16px; }
+    .question-card { min-height: 390px; }
+    .question-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 13px; }
+    .badge { padding: 4px 9px; border-radius: 999px; background: #edf5f2; color: var(--teal); font-size: 11px; font-weight: 850; }
+    .question-title { margin-bottom: 18px; color: var(--navy); font-size: clamp(19px,3vw,25px); line-height: 1.45; }
+    .choices { display: grid; gap: 9px; }
+    .choice { width: 100%; display: flex; align-items: flex-start; gap: 10px; padding: 12px 13px; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--ink); text-align: left; }
+    .choice:hover { border-color: #9ccbc5; background: #f7fbf9; }
+    .choice[aria-pressed="true"] { border-color: var(--teal); background: #edf8f3; box-shadow: inset 0 0 0 1px var(--teal); }
+    .choice-letter { width: 25px; height: 25px; flex: 0 0 25px; display: grid; place-items: center; border-radius: 50%; background: #edf2f2; color: #315564; font-size: 12px; font-weight: 850; }
+    .choice[aria-pressed="true"] .choice-letter { background: var(--teal); color: white; }
+    .exam-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 9px; margin-top: 21px; }
+    .exam-nav .right { display: flex; flex-wrap: wrap; gap: 9px; }
+    .map-card h2 { margin-bottom: 5px; color: var(--navy); font-size: 16px; }
+    .map-help { margin-bottom: 12px; color: var(--muted); font-size: 11px; }
+    .question-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .question-nav button { aspect-ratio: 1; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: white; color: #536a74; font-size: 11px; font-weight: 750; }
+    .question-nav button.answered { border-color: #9bcdbb; background: var(--mint); color: #125946; }
+    .question-nav button.current { outline: 2px solid var(--navy); outline-offset: 1px; }
+    .question-nav button.flagged { border-color: #e5bf67; background: #fff6db; color: #71551a; }
+    .flag-button { margin-top: 12px; }
+    .review-intro { color: var(--muted); }
+    .result-hero { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px; }
+    .score-circle { width: 116px; height: 116px; display: grid; place-items: center; border: 8px solid #d6efe5; border-radius: 50%; background: white; color: var(--teal); font-size: 25px; font-weight: 900; }
+    .score-circle span { display: block; color: var(--muted); font-size: 10px; text-align: center; }
+    .result-hero h2 { margin-bottom: 4px; color: var(--navy); }
+    .summary-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-top: 17px; }
+    .summary-stat { padding: 13px; border-radius: 9px; background: #f2f7f5; text-align: center; }
+    .summary-stat strong { display: block; color: var(--navy); font-size: 21px; }
+    .summary-stat span { color: var(--muted); font-size: 11px; }
+    .result-section h2 { color: var(--navy); font-size: 20px; }
+    .topic-result { display: grid; grid-template-columns: minmax(95px, 1fr) 2fr 38px; align-items: center; gap: 8px; margin: 9px 0; font-size: 12px; }
+    .topic-track { height: 9px; overflow: hidden; border-radius: 99px; background: #e9eeee; }
+    .topic-fill { height: 100%; border-radius: inherit; background: var(--teal); }
+    .review-item { margin-top: 10px; padding: 15px; border: 1px solid var(--line); border-radius: 9px; }
+    .review-item h3 { margin-bottom: 7px; color: var(--navy); font-size: 15px; }
+    .review-item p { margin-bottom: 5px; color: #4f6571; font-size: 13px; }
+    .correct-text { color: #126049 !important; font-weight: 800; }
+    .wrong-text { color: var(--red) !important; font-weight: 800; }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .notice { margin-top: 13px; color: var(--muted); font-size: 12px; }
+    .footer { padding: 20px 0; background: var(--navy); color: #d9e8e8; font-size: 11px; text-align: center; }
+    .footer p { margin: 0; }
+    @media (max-width: 760px) {
+      .exam-layout { grid-template-columns: 1fr; }
+      .map-card { order: 2; }
+      .question-nav { grid-template-columns: repeat(10,1fr); }
+      .question-card { min-height: 0; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 22px); }
+      main { padding-top: 18px; }
+      .nav { min-height: 54px; }
+      .brand { font-size: 12px; }
+      .hero { border-radius: 11px; }
+      .question-nav { grid-template-columns: repeat(8,1fr); }
+      .summary-grid { grid-template-columns: 1fr; }
+      .result-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .exam-nav { align-items: stretch; }
+      .exam-nav > .button, .exam-nav .right { flex: 1 1 100%; }
+      .exam-nav .right .button { flex: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="เมนูหลัก">
+      <a class="brand" href="study.html">ห้องเรียนวิทยาการคำนวณ</a>
+      <a class="back-link" href="study.html">กลับไปบทเรียน</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">COMPUTING SCIENCE · ม.1–ม.3</div>
+      <h1>ชุดฝึกใหม่<br>100 ข้อ · 40 นาที</h1>
+      <p>โจทย์แต่งใหม่จากหัวข้อวิทยาการคำนวณ ครอบคลุมการคิดเป็นขั้นตอน Python ตรรกะ ฟังก์ชัน ลิสต์ เลขฐานสอง เครือข่าย IoT ข้อมูล และความปลอดภัย ไม่คัดลอกโจทย์จากชุดตัวอย่าง</p>
+    </section>
+
+    <section class="panel start-card" id="start-screen">
+      <h2>พร้อมเริ่มเมื่อไหร่ก็กดเริ่ม</h2>
+      <p>เวลาจะเริ่มนับหลังจากกดปุ่ม และเมื่อครบ 40 นาที ระบบจะส่งคำตอบที่เลือกไว้และสรุปผลให้อัตโนมัติ</p>
+      <div class="features">
+        <span class="feature">100 ข้อ · เลือกตอบ</span>
+        <span class="feature">จับเวลา 40:00 นาที</span>
+        <span class="feature">ย้อนกลับแก้คำตอบได้</span>
+        <span class="feature">บันทึกคำตอบในเบราว์เซอร์</span>
+      </div>
+      <button class="button" id="start-button" type="button">เริ่มทำข้อสอบ</button>
+      <p class="notice">การทำชุดนี้เป็นการฝึกส่วนตัว คะแนนเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+    </section>
+
+    <section class="panel hidden" id="exam-screen" aria-label="กำลังทำข้อสอบ">
+      <div class="exam-top">
+        <div><strong id="question-count">ข้อ 1 / 100</strong><div class="progress-copy" id="answered-count">ตอบแล้ว 0 จาก 100 ข้อ</div></div>
+        <div class="timer" id="timer" role="timer" aria-label="เวลาที่เหลือ">40:00</div>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="exam-layout" style="margin-top:16px">
+        <article class="panel question-card" style="margin:0;box-shadow:none" aria-live="polite">
+          <div class="question-meta"><span class="badge" id="question-grade"></span><span class="badge" id="question-topic"></span></div>
+          <h2 class="question-title" id="question-prompt"></h2>
+          <div class="choices" id="choices"></div>
+          <div class="exam-nav">
+            <button class="button button-secondary" id="previous-button" type="button">← ก่อนหน้า</button>
+            <div class="right">
+              <button class="button button-secondary" id="flag-button" type="button">ทำเครื่องหมายไว้</button>
+              <button class="button" id="next-button" type="button">ข้อต่อไป →</button>
+            </div>
+          </div>
+        </article>
+        <aside class="panel map-card" style="margin:0;box-shadow:none">
+          <h2>ไปยังข้อ</h2>
+          <p class="map-help">สีเขียว = ตอบแล้ว · สีเหลือง = ทำเครื่องหมาย</p>
+          <div class="question-nav" id="question-nav" aria-label="เลือกหมายเลขข้อ"></div>
+          <button class="button button-secondary flag-button" id="submit-button" type="button">ส่งคำตอบและดูคะแนน</button>
+          <p class="notice">ส่งได้ทุกเมื่อ หรือทำต่อจนหมดเวลา ระบบจะสรุปให้อัตโนมัติ</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="hidden" id="result-screen" aria-live="polite">
+      <div class="panel">
+        <div class="result-hero">
+          <div class="score-circle"><div><strong id="score-percent">0%</strong><span>คะแนน</span></div></div>
+          <div><div class="eyebrow" style="color:var(--teal)">สรุปผลการทำ</div><h2 id="result-title">ทำข้อสอบเสร็จแล้ว</h2><p id="result-reason" class="review-intro"></p></div>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-stat"><strong id="correct-total">0</strong><span>ตอบถูก</span></div>
+          <div class="summary-stat"><strong id="wrong-total">0</strong><span>ตอบผิด</span></div>
+          <div class="summary-stat"><strong id="blank-total">0</strong><span>ไม่ได้ตอบ</span></div>
+        </div>
+      </div>
+      <div class="panel result-section"><h2>ผลแยกตามหัวข้อ</h2><div id="topic-results"></div></div>
+      <div class="panel result-section"><h2>ดูคำตอบและคำอธิบาย</h2><p class="review-intro">ใช้ทบทวนแนวคิดหลังทำเสร็จ</p><div id="answer-review"></div></div>
+      <div class="result-actions"><button class="button" id="restart-button" type="button">เริ่มชุดนี้ใหม่</button><a class="button button-secondary" href="study.html">กลับไปอ่านบทเรียน</a></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><p>ข้อสอบฝึกวิทยาการคำนวณ · 100 ข้อ · เวลา 40 นาที</p></div></footer>
+
+  <script>
+    const questions = [
+      { grade:"ม.1", topic:"การคิดเป็นขั้นตอน", prompt:"มีหุ่นยนต์ช่วยเตรียมโต๊ะอาหาร ขั้นตอนใดควรทำก่อนเพื่อให้วางจานได้ถูกตำแหน่ง?", options:["วางช้อนส้อมก่อนแล้วค่อยหาที่วางจาน","กำหนดตำแหน่งจานบนโต๊ะก่อน แล้วจึงวางจาน","เก็บโต๊ะทันที","เปิดเพลงให้หุ่นยนต์"], answer:1, explanation:"การกำหนดตำแหน่งเป้าหมายก่อนช่วยให้ขั้นตอนถัดไปทำได้เป็นลำดับและไม่ต้องย้ายจานซ้ำ" },
+      { grade:"ม.1", topic:"การแยกปัญหา", prompt:"ห้องเรียนต้องจัดงานนิทรรศการหลายห้อง วิธีใดแบ่งงานเป็นส่วนย่อยได้เหมาะสมที่สุด?", options:["ให้คนเดียวทำทุกอย่างโดยไม่บอกใคร","แยกเป็นงานสถานที่ สื่อประชาสัมพันธ์ และต้อนรับ แล้วกำหนดผู้รับผิดชอบ","เริ่มทำทุกงานพร้อมกันโดยไม่วางแผน","ยกเลิกงานที่ยังไม่รู้วิธีทำ"], answer:1, explanation:"การแยกงานใหญ่เป็นส่วนย่อยที่รับผิดชอบได้ ช่วยให้จัดการและติดตามความคืบหน้าได้ง่ายขึ้น" },
+      { grade:"ม.1", topic:"อัลกอริทึม", prompt:"คำสั่ง “เดินไปที่ห้องสมุด” ยังไม่พอสำหรับหุ่นยนต์ที่ไม่รู้แผนที่ เพราะเหตุใด?", options:["หุ่นยนต์อ่านตัวเลขไม่ได้","ยังไม่มีข้อมูลเส้นทางหรือวิธีตัดสินใจเมื่อพบทางแยก","ห้องสมุดต้องปิดไฟก่อน","หุ่นยนต์ทำงานได้เฉพาะตอนกลางคืน"], answer:1, explanation:"อัลกอริทึมต้องมีคำสั่งที่ชัดเจน เช่น เส้นทาง จุดสังเกต และวิธีเลือกเมื่อมีทางแยก" },
+      { grade:"ม.1", topic:"ผังงาน", prompt:"ในผังงาน ขั้นตอนที่ต้องเลือกทำอย่างใดอย่างหนึ่งตามคำตอบ “ใช่/ไม่ใช่” ควรใช้สัญลักษณ์ใด?", options:["วงรี","สี่เหลี่ยมผืนผ้า","สี่เหลี่ยมขนมเปียกปูน","ลูกศร"], answer:2, explanation:"สี่เหลี่ยมขนมเปียกปูนใช้แทนการตัดสินใจหรือเงื่อนไข ซึ่งมีทางออกตามผล เช่น ใช่และไม่ใช่" },
+      { grade:"ม.1", topic:"ผังงาน", prompt:"ถ้าต้องการแสดงว่าโปรแกรมเริ่มต้นหรือสิ้นสุดในผังงาน ควรเลือกสัญลักษณ์ใด?", options:["วงรีหรือสัญลักษณ์ปลายมน","สี่เหลี่ยมขนมเปียกปูน","สี่เหลี่ยมผืนผ้า","เส้นลูกศร"], answer:0, explanation:"สัญลักษณ์วงรีหรือปลายมนใช้ระบุจุดเริ่มต้นและจุดสิ้นสุดของผังงาน" },
+      { grade:"ม.1", topic:"ตัวแปร Python", prompt:"พิจารณา `score = 7` แล้วตามด้วย `score = score + 5` ค่าในตัวแปร `score` สุดท้ายคือเท่าใด?", options:["5","7","12","35"], answer:2, explanation:"นำค่าเดิม 7 บวก 5 แล้วเก็บผลลัพธ์ 12 กลับลงในตัวแปรเดิม" },
+      { grade:"ม.1", topic:"ชนิดข้อมูล Python", prompt:"ต้องเก็บรหัสห้องเรียนที่มีค่าเป็น `\"2/4\"` ควรใช้ชนิดข้อมูลใด?", options:["จำนวนเต็ม (int)","ข้อความ (str)","ค่าความจริง (bool)","รายการ (list)"], answer:1, explanation:"รหัสห้องมีเครื่องหมาย / และใช้เป็นป้ายชื่อ ไม่ได้นำไปคำนวณ จึงเก็บเป็นข้อความ" },
+      { grade:"ม.1", topic:"การแปลงชนิดข้อมูล", prompt:"หลังทำคำสั่ง `int(\"23\")` ผลลัพธ์มีชนิดและค่าอย่างไร?", options:["ข้อความ `\"23\"`","จำนวนเต็ม 23","จำนวนทศนิยม 23.0","ค่าความจริง True"], answer:1, explanation:"ฟังก์ชัน `int` แปลงข้อความตัวเลขที่ถูกต้องให้เป็นจำนวนเต็ม" },
+      { grade:"ม.1", topic:"ตัวดำเนินการ Python", prompt:"ใน Python ผลของ `17 // 5` คือข้อใด?", options:["2","3","3.4","5"], answer:1, explanation:"ตัวดำเนินการ `//` หารแบบปัดลงเป็นจำนวนเต็ม จึงได้ 3" },
+      { grade:"ม.1", topic:"ตัวดำเนินการ Python", prompt:"มีริบบิ้นยาว 29 เซนติเมตร ตัดเป็นท่อนละ 6 เซนติเมตร จะเหลือเศษยาวเท่าใด? เขียนแทนด้วย `29 % 6`", options:["3 เซนติเมตร","4 เซนติเมตร","5 เซนติเมตร","6 เซนติเมตร"], answer:2, explanation:"6 คูณ 4 ได้ 24 และ 29 ลบ 24 เหลือ 5; ดังนั้นเศษคือ 5 เซนติเมตร" },
+      { grade:"ม.1", topic:"ตัวดำเนินการ Python", prompt:"คำสั่ง `range(3, 9, 2)` สร้างตัวเลขชุดใด?", options:["3, 5, 7","3, 5, 7, 9","3, 4, 5, 6, 7, 8","2, 4, 6, 8"], answer:0, explanation:"เริ่มที่ 3 เพิ่มทีละ 2 และหยุดก่อนถึง 9 จึงได้ 3, 5, 7" },
+      { grade:"ม.1", topic:"การวนซ้ำ", prompt:"กำหนด `total = 0` แล้ววน `for n in [2, 4, 6]: total += n` ค่า `total` หลังจบลูปคือเท่าใด?", options:["6","10","12","24"], answer:2, explanation:"ลูปบวกค่าทีละตัว: 0 + 2 + 4 + 6 เท่ากับ 12" },
+      { grade:"ม.1", topic:"การวนซ้ำ", prompt:"เงื่อนไขใดเหมาะใช้กับลูปที่ต้องนับ `step` จาก 1 ไปจนถึง 5 แล้วหยุด?", options:["`while step < 5` โดยไม่เปลี่ยน step","`while step <= 5` แล้วเพิ่ม step ทีละ 1 ในแต่ละรอบ","`while step > 5` แล้วลด step","`while True` โดยไม่มีคำสั่งหยุด"], answer:1, explanation:"เริ่มที่ 1 ตรวจจนถึง 5 และเพิ่มค่าทุกครั้ง เมื่อเป็น 6 เงื่อนไขจะเป็นเท็จและลูปหยุด" },
+      { grade:"ม.1", topic:"เงื่อนไข Python", prompt:"ถ้า `temperature = 31` และใช้ `if temperature > 30: print(\"ร้อน\") else: print(\"สบาย\")` โปรแกรมแสดงคำใด?", options:["ร้อน","สบาย","ทั้งสองคำ","ไม่แสดงอะไร"], answer:0, explanation:"31 มากกว่า 30 เงื่อนไขจึงเป็นจริงและทำคำสั่งในส่วน if" },
+      { grade:"ม.1", topic:"การเปรียบเทียบ", prompt:"นิพจน์ใดตรวจว่า `age` มีค่าเท่ากับ 13 ใน Python?", options:["`age = 13`","`age == 13`","`age != 13`","`age >= 13`"], answer:1, explanation:"เครื่องหมาย `==` ใช้เปรียบเทียบความเท่ากัน ส่วน `=` ใช้กำหนดค่า" },
+      { grade:"ม.1", topic:"ตรรกะ Boolean", prompt:"ถ้า `is_raining` เป็น `True` แล้ว `not is_raining` มีค่าเป็นอะไร?", options:["True","False","0","ไม่มีค่า"], answer:1, explanation:"ตัวดำเนินการ `not` กลับค่าความจริงจาก True เป็น False" },
+      { grade:"ม.1", topic:"การติดตามคำสั่ง", prompt:"เริ่ม `x = 4` จากนั้นทำ `x = x * 2` และ `x = x - 3` ค่า `x` ตอนสุดท้ายคือเท่าใด?", options:["2","5","8","11"], answer:1, explanation:"คำนวณตามลำดับ: 4 คูณ 2 ได้ 8 แล้วลบ 3 เหลือ 5" },
+      { grade:"ม.1", topic:"การแก้ข้อผิดพลาด", prompt:"โค้ดนี้เกิดข้อผิดพลาดเพราะเหตุใด? `if points >= 10:` ตามด้วย `print(\"ผ่าน\")` ที่เริ่มชิดซ้ายเท่ากับ if", options:["ลืมใส่วงเล็บรอบ points","คำสั่ง print ใน if ต้องเยื้องบรรทัดเข้าไป","เครื่องหมาย >= ใช้ไม่ได้","ข้อความต้องเป็นตัวเลข"], answer:1, explanation:"Python ใช้การเยื้องเพื่อบอกว่าคำสั่งใดอยู่ในบล็อก if จึงต้องเยื้อง `print`" },
+      { grade:"ม.1", topic:"ฟังก์ชัน", prompt:"ฟังก์ชัน `def double(n): return n * 2` เมื่อเรียก `double(6)` จะได้ค่าใด?", options:["6","8","12","36"], answer:2, explanation:"ค่าพารามิเตอร์ n เป็น 6 และฟังก์ชันส่งค่ากลับเป็น 6 คูณ 2" },
+      { grade:"ม.1", topic:"พารามิเตอร์", prompt:"ใน `def greet(name): ...` คำว่า `name` ทำหน้าที่อะไร?", options:["ค่าที่ฟังก์ชันส่งกลับเสมอ","ช่องรับข้อมูลที่ส่งให้ฟังก์ชัน","ชื่อไฟล์ Python","คำสั่งวนซ้ำ"], answer:1, explanation:"พารามิเตอร์เป็นชื่อตัวแปรรับข้อมูล ซึ่งผู้เรียกสามารถส่งค่าเข้ามาให้ฟังก์ชันใช้ได้" },
+      { grade:"ม.1", topic:"ค่าที่ส่งกลับ", prompt:"ฟังก์ชันคำนวณพื้นที่ควรใช้ `return area` ในกรณีใด?", options:["เมื่อต้องการให้ส่วนอื่นของโปรแกรมนำพื้นที่ไปใช้ต่อ","เมื่อต้องการหยุดคอมพิวเตอร์","เมื่อต้องการสร้างลูป","เมื่อต้องการเปลี่ยนชื่อฟังก์ชัน"], answer:0, explanation:"`return` ส่งค่าผลลัพธ์ออกจากฟังก์ชัน เพื่อนำไปเก็บ แสดงผล หรือคำนวณต่อได้" },
+      { grade:"ม.1", topic:"เลขฐานสอง", prompt:"ในเลขฐานสอง `10110` หลักที่มีค่า 1 อยู่ตำแหน่งใดบ้าง เมื่อนับค่าน้ำหนักจากขวาเป็น 1, 2, 4, 8, 16?", options:["16, 4 และ 2","16, 8 และ 2","8, 4 และ 1","16, 8, 4 และ 2"], answer:0, explanation:"เลข 1 อยู่หลักน้ำหนัก 16, 4 และ 2 รวมกันได้ 22 ในฐานสิบ" },
+      { grade:"ม.1", topic:"เลขฐานสอง", prompt:"รหัสสถานะ 3 บิตกำหนดให้บิตซ้ายสุดแทนสัญญาณเตือน บิตกลางแทนอินเทอร์เน็ต และบิตขวาสุดแทนการชาร์จ รหัส `101` หมายถึงสถานะใด?", options:["เตือนและกำลังชาร์จ แต่ไม่มีอินเทอร์เน็ต","มีอินเทอร์เน็ตอย่างเดียว","ทั้งสามสถานะทำงาน","ไม่มีสถานะใดทำงาน"], answer:0, explanation:"อ่านแต่ละบิตจากซ้ายไปขวาตามความหมายที่กำหนด: 1, 0, 1 จึงเปิดสัญญาณเตือนและการชาร์จ" },
+      { grade:"ม.1", topic:"ความปลอดภัยดิจิทัล", prompt:"มีหน้าต่างเด้งอ้างว่าเครื่องติดไวรัสและให้โทรหาเบอร์ที่แสดง ควรทำอย่างไรเป็นอันดับแรก?", options:["โทรทันทีและบอกรหัสผ่าน","กดอนุญาตให้ติดตั้งโปรแกรมที่หน้าต่างแนะนำ","ปิดหน้าต่างโดยไม่กดลิงก์ แล้วขอความช่วยเหลือจากผู้ใหญ่หรือผู้ดูแลเครื่อง","ส่งภาพหน้าจอพร้อมข้อมูลบัญชีให้คนแปลกหน้า"], answer:2, explanation:"ข้อความเตือนปลอมมักหลอกให้ติดต่อหรือติดตั้งซอฟต์แวร์ ควรปิดและขอความช่วยเหลือจากแหล่งที่เชื่อถือได้" },
+      { grade:"ม.1", topic:"การสำรองข้อมูล", prompt:"ไฟล์รายงานสำคัญอยู่ในโน้ตบุ๊กเครื่องเดียว วิธีใดช่วยลดโอกาสสูญหายได้ดีที่สุด?", options:["เปลี่ยนชื่อไฟล์ทุกวัน","เก็บสำเนาอีกชุดในสื่อหรือพื้นที่สำรองที่เชื่อถือได้","เปิดไฟล์ทิ้งไว้ตลอดเวลา","ลบไฟล์ต้นฉบับหลังแก้ไขทุกครั้ง"], answer:1, explanation:"การมีสำเนาสำรองแยกจากไฟล์ต้นฉบับช่วยกู้คืนได้เมื่อเครื่องเสียหรือไฟล์ถูกลบ" },
+      { grade:"ม.1", topic:"ลิสต์ Python", prompt:"กำหนด `colors = [\"แดง\", \"เขียว\", \"น้ำเงิน\"]` ค่า `colors[0]` คืออะไร?", options:["แดง","เขียว","น้ำเงิน","เกิดข้อผิดพลาดเพราะดัชนีเริ่มที่ 1"], answer:0, explanation:"ดัชนีของลิสต์ใน Python เริ่มต้นที่ 0 ดังนั้นตำแหน่ง 0 คือสมาชิกตัวแรก" },
+      { grade:"ม.1", topic:"ลิสต์ Python", prompt:"หลังทำ `pets = [\"แมว\", \"ปลา\"]` และ `pets.append(\"นก\")` ลิสต์ `pets` เป็นอย่างไร?", options:["[\"นก\", \"แมว\", \"ปลา\"]","[\"แมว\", \"ปลา\", \"นก\"]","[\"แมว\", \"ปลา\"]","[\"แมว\", \"นก\"]"], answer:1, explanation:"`append` เพิ่มสมาชิกใหม่ต่อท้ายลิสต์เดิม" },
+      { grade:"ม.1", topic:"ลิสต์ Python", prompt:"ถ้า `queue = [\"A\", \"B\", \"C\"]` แล้วใช้ `queue.pop(0)` จะได้ผลอย่างไร?", options:["นำ A ออกและคืนค่า A","นำ C ออกและคืนค่า C","ลบลิสต์ทั้งหมด","เพิ่ม A เข้าไปท้ายลิสต์"], answer:0, explanation:"`pop(0)` นำสมาชิกตำแหน่ง 0 ออกพร้อมคืนค่าสมาชิกนั้น ซึ่งในตัวอย่างคือ A" },
+      { grade:"ม.1", topic:"ลิสต์ Python", prompt:"นิพจน์ใดตรวจว่าเลข 8 อยู่ใน `scores = [5, 8, 10]` หรือไม่?", options:["`8 has scores`","`8 in scores`","`scores == 8`","`scores.append(8)`"], answer:1, explanation:"ตัวดำเนินการ `in` ตรวจว่าสมาชิกอยู่ในลิสต์หรือไม่ และให้ผลเป็น True หรือ False" },
+      { grade:"ม.1", topic:"ข้อมูลแบบตาราง", prompt:"ต้องเก็บข้อมูลของหนังสือแต่ละเล่มให้มีชื่อ ผู้แต่ง และปีพิมพ์เหมือนกันทุกเล่ม ควรจัดข้อมูลอย่างไร?", options:["เก็บแต่ละเล่มเป็นแถว และใช้คอลัมน์ชื่อ ผู้แต่ง ปีพิมพ์","เขียนข้อมูลทุกเล่มต่อกันโดยไม่มีตัวคั่น","เก็บเฉพาะปีพิมพ์","ตั้งชื่อไฟล์หนึ่งไฟล์ต่อหนึ่งตัวอักษร"], answer:0, explanation:"ตารางที่มีหัวคอลัมน์ชัดเจนทำให้ข้อมูลแต่ละรายการมีโครงสร้างเดียวกันและค้นหาได้ง่าย" },
+      { grade:"ม.2", topic:"ตรรกะ Boolean", prompt:"จะเปิดประตูห้องทดลองได้เมื่อมีบัตรผ่านและครูอนุญาตพร้อมกัน เงื่อนไขใดตรงกับกติกา?", options:["`has_card or teacher_allows`","`has_card and teacher_allows`","`not has_card`","`has_card == teacher_allows`"], answer:1, explanation:"คำว่า “และ” หมายถึงทั้งสองเงื่อนไขต้องเป็นจริง จึงใช้ `and`" },
+      { grade:"ม.2", topic:"ตรรกะ Boolean", prompt:"นักเรียนเข้าร่วมกิจกรรมได้ถ้ามีใบอนุญาตจากผู้ปกครองหรือมีครูดูแล เงื่อนไขใดตรงที่สุด?", options:["`permission and teacher_present`","`permission or teacher_present`","`not permission and not teacher_present`","`permission == False`"], answer:1, explanation:"คำว่า “หรือ” หมายถึงมีเงื่อนไขอย่างน้อยหนึ่งข้อเป็นจริง จึงใช้ `or`" },
+      { grade:"ม.2", topic:"ลำดับตรรกะ", prompt:"เมื่อ `a = True` และ `b = False` นิพจน์ `not a or b` มีค่าเป็นอะไร?", options:["True","False","ไม่มีค่า","เกิดข้อผิดพลาด"], answer:1, explanation:"คำนวณ `not a` ได้ False แล้ว False or False เป็น False" },
+      { grade:"ม.2", topic:"เงื่อนไขซ้อน", prompt:"กำหนด `mark = 74` แล้วตรวจ `if mark >= 80: \"ดีมาก\" elif mark >= 70: \"ดี\" else: \"พยายามต่อ\"` ผลคืออะไร?", options:["ดีมาก","ดี","พยายามต่อ","แสดงทั้งสามข้อความ"], answer:1, explanation:"74 ไม่ถึง 80 แต่ถึง 70 จึงเข้าเงื่อนไข `elif` และได้ข้อความ “ดี”" },
+      { grade:"ม.2", topic:"ฟังก์ชัน", prompt:"ต้องเขียนโปรแกรมแปลงองศาเซลเซียสหลายครั้ง สูตรหนึ่งชุดควรถูกเรียกซ้ำได้ วิธีใดเหมาะที่สุด?", options:["คัดลอกสูตรไปวางหลายจุด","สร้างฟังก์ชันรับค่าอุณหภูมิแล้วส่งค่าที่แปลงแล้วกลับ","เขียนสูตรไว้ในชื่อไฟล์","บันทึกผลลัพธ์เป็นข้อความคงที่"], answer:1, explanation:"ฟังก์ชันช่วยรวบรวมงานหนึ่งอย่างไว้ใช้ซ้ำ และรับค่าที่ต่างกันผ่านพารามิเตอร์" },
+      { grade:"ม.2", topic:"ฟังก์ชัน", prompt:"ฟังก์ชัน `def add_tax(price, rate): return price * rate` เรียก `add_tax(200, 0.07)` แล้วได้เท่าใด?", options:["14","207","214","0.14"], answer:0, explanation:"ฟังก์ชันคูณราคา 200 กับอัตรา 0.07 จึงได้ 14" },
+      { grade:"ม.2", topic:"ฟังก์ชัน", prompt:"พิจารณา `def make_label(item): return \"สินค้า: \" + item` คำสั่งใดเรียกฟังก์ชันนี้โดยส่งชื่อ “ดินสอ” เข้าไป?", options:["`make_label(\"ดินสอ\")`","`return make_label`","`item(\"ดินสอ\")`","`def make_label = \"ดินสอ\"`"], answer:0, explanation:"เรียกฟังก์ชันด้วยชื่อ ตามด้วยวงเล็บ และใส่ค่าอาร์กิวเมนต์ภายในวงเล็บ" },
+      { grade:"ม.2", topic:"ฟังก์ชัน", prompt:"ฟังก์ชัน `def first_char(word): return word[0]` เมื่อเรียก `first_char(\"บ้าน\")` จะคืนค่าใด?", options:["บ้าน","บ","า","น"], answer:1, explanation:"ข้อความก็เข้าถึงตัวอักษรด้วยดัชนีเริ่มที่ 0 จึงได้ตัวแรกคือ “บ”" },
+      { grade:"ม.2", topic:"การติดตามโปรแกรม", prompt:"กำหนด `def change(n): n = n + 4; return n` แล้วเรียก `change(3)` ผลที่ส่งกลับคือเท่าใด?", options:["3","4","7","12"], answer:2, explanation:"ภายในฟังก์ชัน n เริ่มเป็น 3 เพิ่ม 4 แล้วคืนค่า 7" },
+      { grade:"ม.2", topic:"การแก้ข้อผิดพลาด", prompt:"ฟังก์ชันนี้พิมพ์ผลลัพธ์ได้ แต่เมื่อนำไปเก็บใน `answer = multiply(3, 4)` กลับได้ `None` สาเหตุที่เป็นไปได้คืออะไร?", options:["ฟังก์ชันไม่มีคำสั่ง `return` ส่งค่ากลับ","มีพารามิเตอร์สองตัว","เลข 3 คูณ 4 ไม่ได้","ชื่อตัวแปร answer ยาวเกินไป"], answer:0, explanation:"การแสดงผลด้วย `print` ไม่ได้ส่งค่ากลับให้ตัวแปร ต้องใช้ `return` เพื่อคืนผลลัพธ์" },
+      { grade:"ม.2", topic:"ลิสต์ Python", prompt:"`nums = [9, 2, 7]` คำสั่ง `nums.sort()` จัดลิสต์เป็นลำดับใด?", options:["[9, 7, 2]","[2, 7, 9]","[7, 2, 9]","ลิสต์ยังเหมือนเดิมเสมอ"], answer:1, explanation:"`sort()` จัดเรียงตัวเลขจากน้อยไปมากโดยเปลี่ยนลำดับสมาชิกในลิสต์" },
+      { grade:"ม.2", topic:"ลิสต์ Python", prompt:"ต้องการจำนวนสมาชิกใน `team = [\"ออม\", \"บีม\", \"จูน\", \"ฟ้า\"]` ควรใช้คำสั่งใด?", options:["`team.count()`","`size(team)`","`len(team)`","`team.length`"], answer:2, explanation:"ฟังก์ชัน `len` คืนจำนวนสมาชิกของลิสต์ จึงได้ 4" },
+      { grade:"ม.2", topic:"ลิสต์ Python", prompt:"ลูป `for fruit in [\"มะม่วง\", \"ฝรั่ง\"]: print(fruit)` จะแสดงผลอย่างไร?", options:["แสดงข้อความ fruit เพียงครั้งเดียว","แสดงมะม่วงและฝรั่งคนละครั้ง","แสดงเฉพาะฝรั่ง","วนซ้ำไม่รู้จบ"], answer:1, explanation:"ในแต่ละรอบ ตัวแปร fruit รับสมาชิกถัดไปของลิสต์แล้วนำไปแสดง" },
+      { grade:"ม.2", topic:"เลขฐานสอง", prompt:"การบวกเลขฐานสอง `1011 + 0110` ได้ผลลัพธ์ข้อใด?", options:["10001","1111","11001","10101"], answer:0, explanation:"1011₂ คือ 11 และ 0110₂ คือ 6; ผลรวม 17 เขียนฐานสองเป็น 10001₂" },
+      { grade:"ม.2", topic:"เลขฐานสอง", prompt:"อุปกรณ์เก็บข้อมูล 1 ไบต์ (byte) ประกอบด้วยกี่บิต (bit)?", options:["2 บิต","4 บิต","8 บิต","16 บิต"], answer:2, explanation:"หนึ่งไบต์ประกอบด้วย 8 บิต โดยแต่ละบิตแทนค่า 0 หรือ 1" },
+      { grade:"ม.2", topic:"เลขฐานสอง", prompt:"คำนวณการลบเลขฐานสอง `10000 - 0001` ได้ผลลัพธ์ใด?", options:["01111","01001","10001","11110"], answer:0, explanation:"10000₂ มีค่า 16 และ 0001₂ มีค่า 1; 16 ลบ 1 เหลือ 15 ซึ่งเขียนเป็น 01111₂" },
+      { grade:"ม.2", topic:"การแทนข้อมูล", prompt:"ภาพดิจิทัลแบบพิกเซลประกอบด้วยจุดเล็ก ๆ จำนวนมาก การเพิ่มจำนวนพิกเซลในขนาดภาพเท่าเดิมมักทำให้เกิดผลอย่างไร?", options:["เก็บรายละเอียดได้มากขึ้น","ภาพกลายเป็นเสียง","ต้องใช้ตัวอักษรแทนสีทั้งหมด","อินเทอร์เน็ตไม่จำเป็นอีกต่อไป"], answer:0, explanation:"จำนวนพิกเซลที่มากขึ้นช่วยแสดงรายละเอียดของภาพได้มากขึ้น แต่โดยทั่วไปก็ใช้พื้นที่จัดเก็บมากขึ้นด้วย" },
+      { grade:"ม.2", topic:"ข้อมูลและความเป็นส่วนตัว", prompt:"แอปไฟฉายขอสิทธิ์เข้าถึงรายชื่อผู้ติดต่อและตำแหน่งตลอดเวลา ควรทำอย่างไร?", options:["อนุญาตทุกอย่างเพราะเป็นแอปไฟฉาย","ตรวจว่าจำเป็นหรือไม่ ปฏิเสธสิทธิ์ที่ไม่เกี่ยว และปรึกษาผู้ใหญ่หากไม่แน่ใจ","ส่งรายชื่อเพื่อนให้ผู้พัฒนา","ปิดรหัสล็อกหน้าจอ"], answer:1, explanation:"ควรให้สิทธิ์เฉพาะที่จำเป็นกับการทำงานของแอป และพิจารณาความน่าเชื่อถือก่อนแบ่งปันข้อมูล" },
+      { grade:"ม.2", topic:"การสื่อสารออนไลน์", prompt:"ได้รับข้อความเร่งให้คลิกลิงก์เพื่อรับของรางวัล โดยไม่รู้จักผู้ส่ง สิ่งใดปลอดภัยที่สุด?", options:["คลิกลิงก์แล้วกรอกข้อมูลก่อนหมดเขต","ส่งต่อให้ทุกคนทันที","ไม่คลิกลิงก์ ตรวจสอบกับผู้ใหญ่หรือช่องทางทางการก่อน","ตอบกลับด้วยรหัสผ่านเพื่อยืนยันตัวตน"], answer:2, explanation:"ข้อความเร่งด่วนจากผู้ส่งที่ไม่รู้จักอาจเป็นการหลอกเอาข้อมูล ควรตรวจสอบจากช่องทางทางการโดยไม่เปิดลิงก์" },
+      { grade:"ม.2", topic:"การคิดเชิงคำนวณ", prompt:"โปรแกรมหาค่าใช้จ่ายรถรับส่งมีปัญหาเมื่อผู้โดยสาร 0 คน วิธีทดสอบใดช่วยพบขอบเขตผิดปกตินี้โดยตรง?", options:["ทดสอบเฉพาะจำนวน 100 คน","ทดสอบจำนวน 0 คนและกรณีจำนวนเล็กที่สุดที่ระบบอนุญาต","เปลี่ยนสีหน้าจอ","ทดสอบโดยไม่ป้อนข้อมูล"], answer:1, explanation:"การทดสอบค่าขอบเขต เช่น ศูนย์และค่าต่ำสุด ช่วยค้นหาข้อผิดพลาดที่ข้อมูลทั่วไปอาจไม่แสดง" },
+      { grade:"ม.2", topic:"เครือข่ายคอมพิวเตอร์", prompt:"คอมพิวเตอร์ที่บ้านส่งข้อมูลไปยังเว็บไซต์ซึ่งอยู่นอกเครือข่ายบ้าน อุปกรณ์ใดช่วยส่งต่อข้อมูลระหว่างเครือข่าย?", options:["เราเตอร์ (router)","แป้นพิมพ์","เครื่องพิมพ์","เว็บแคม"], answer:0, explanation:"เราเตอร์เชื่อมต่อและส่งต่อข้อมูลระหว่างเครือข่าย เช่น เครือข่ายในบ้านกับอินเทอร์เน็ต" },
+      { grade:"ม.2", topic:"เครือข่ายคอมพิวเตอร์", prompt:"ในห้องคอมพิวเตอร์ อุปกรณ์ใดเชื่อมคอมพิวเตอร์หลายเครื่องเข้าด้วยกันภายในเครือข่ายท้องถิ่นได้?", options:["สวิตช์เครือข่าย (switch)","เครื่องสแกน","ไมโครโฟน","โปรเจกเตอร์"], answer:0, explanation:"สวิตช์เชื่อมอุปกรณ์ภายในเครือข่ายท้องถิ่นและส่งข้อมูลไปยังอุปกรณ์ปลายทางที่เหมาะสม" },
+      { grade:"ม.2", topic:"เครือข่ายคอมพิวเตอร์", prompt:"ในเครือข่ายแบบ client-server เครื่องที่เก็บไฟล์ชั้นเรียนไว้ให้คอมพิวเตอร์เครื่องอื่นเรียกใช้ เรียกว่าอะไร?", options:["เซิร์ฟเวอร์ (server)","เซนเซอร์ (sensor)","ไคลเอนต์ (client)","แอคชูเอเตอร์ (actuator)"], answer:0, explanation:"เซิร์ฟเวอร์ให้บริการหรือแบ่งปันทรัพยากร ส่วนเครื่องที่ร้องขอใช้ไฟล์เรียกว่าไคลเอนต์" },
+      { grade:"ม.2", topic:"เครือข่ายคอมพิวเตอร์", prompt:"วิดีโอคอลมีภาพชัด แต่เสียงตอบกลับช้ากว่าคำพูดหลายวินาที ปัญหาที่ผู้ใช้รู้สึกชัดคืออะไร?", options:["ความหน่วง (latency) สูง","ความละเอียดหน้าจอสูง","พื้นที่ดิสก์ว่างมาก","แบตเตอรี่เต็ม"], answer:0, explanation:"ความหน่วงคือระยะเวลาที่ข้อมูลใช้เดินทางและตอบกลับ จึงทำให้การสนทนารู้สึกช้าแม้ภาพจะชัด" },
+      { grade:"ม.2", topic:"เครือข่ายคอมพิวเตอร์", prompt:"เหตุใดข้อมูลที่ส่งผ่านอินเทอร์เน็ตจึงมักถูกแบ่งเป็นแพ็กเก็ตเล็ก ๆ?", options:["เพื่อให้แต่ละส่วนส่งผ่านเครือข่ายและประกอบกลับที่ปลายทางได้","เพื่อให้ข้อมูลสูญหายง่ายขึ้น","เพื่อเปลี่ยนข้อมูลทุกชนิดเป็นภาพ","เพื่อไม่ต้องระบุปลายทาง"], answer:0, explanation:"การแบ่งเป็นแพ็กเก็ตช่วยให้ส่งข้อมูลเป็นส่วน ๆ และจัดการส่งซ้ำหรือจัดเรียงกลับเมื่อถึงปลายทางได้" },
+      { grade:"ม.2", topic:"เครือข่ายคอมพิวเตอร์", prompt:"เหตุใดอุปกรณ์จากผู้ผลิตต่างรายจึงยังสื่อสารกันบนเครือข่ายได้?", options:["ใช้กติกาหรือโพรโทคอลร่วมกันในการส่งและรับข้อมูล","ทุกเครื่องต้องมีสีเดียวกัน","แต่ละเครื่องต้องใช้รหัสผ่านเดียวกัน","เครือข่ายจะเปลี่ยนข้อมูลทั้งหมดเป็นภาพ"], answer:0, explanation:"โพรโทคอลกำหนดกติกากลางให้ระบบต่างชนิดเข้าใจวิธีจัดรูปแบบและแลกเปลี่ยนข้อมูลร่วมกัน" },
+      { grade:"ม.2", topic:"เครือข่ายคอมพิวเตอร์", prompt:"เว็บไซต์แสดงไอคอนแม่กุญแจและใช้ HTTPS ข้อสรุปใดเหมาะสมที่สุด?", options:["ข้อมูลระหว่างเบราว์เซอร์กับเว็บไซต์มีการเข้ารหัส แต่ยังต้องตรวจสอบว่าเว็บไซต์น่าเชื่อถือหรือไม่","เว็บไซต์เป็นของจริงและปลอดภัยทุกกรณี","ไม่ต้องใช้รหัสผ่านอีกต่อไป","คอมพิวเตอร์ไม่มีทางติดมัลแวร์"], answer:0, explanation:"HTTPS ช่วยเข้ารหัสการสื่อสาร แต่ไม่ได้รับรองว่าเนื้อหาหรือผู้ให้บริการเว็บไซต์ซื่อสัตย์เสมอ" },
+      { grade:"ม.2", topic:"เครือข่ายคอมพิวเตอร์", prompt:"ข้อใดอธิบายแบนด์วิดท์ (bandwidth) ได้ใกล้เคียงที่สุด?", options:["ปริมาณข้อมูลสูงสุดที่ส่งผ่านเครือข่ายได้ในช่วงเวลาหนึ่ง","เวลาที่รอให้ข้อมูลตอบกลับ","จำนวนหน้าต่างที่เปิดบนจอ","ความยาวของสายชาร์จ"], answer:0, explanation:"แบนด์วิดท์เปรียบได้กับความกว้างของช่องทางส่งข้อมูล ส่วนความหน่วงคือเวลาที่ข้อมูลใช้เดินทาง" },
+      { grade:"ม.2", topic:"เครือข่ายคอมพิวเตอร์", prompt:"กลุ่มนักเรียนต้องการแลกเปลี่ยนไฟล์ระหว่างคอมพิวเตอร์ของกันและกัน โดยไม่มีเครื่องกลางคอยให้บริการ รูปแบบใดตรงกับแนวคิดนี้?", options:["เพียร์ทูเพียร์ (peer-to-peer)","client-server ที่มีเซิร์ฟเวอร์กลาง","เครือข่ายส่วนบุคคลของผู้ใช้คนเดียว","ระบบรับสัญญาณโทรทัศน์"], answer:0, explanation:"ในเครือข่าย peer-to-peer อุปกรณ์สามารถแบ่งปันทรัพยากรให้กันได้โดยไม่ต้องพึ่งเซิร์ฟเวอร์กลางเสมอไป" },
+      { grade:"ม.2", topic:"อินเทอร์เน็ตและ URL", prompt:"ในที่อยู่ `https://library.example/books` ส่วน `/books` โดยทั่วไปหมายถึงอะไร?", options:["ตำแหน่งหน้าเว็บหรือทรัพยากรภายในเว็บไซต์","รหัสผ่านผู้ใช้","ชนิดของจอภาพ","ความเร็วอินเทอร์เน็ต"], answer:0, explanation:"ส่วนหลังชื่อโดเมนที่ขึ้นต้นด้วย / เป็นเส้นทางไปยังหน้าเว็บหรือทรัพยากรภายในเว็บไซต์" },
+      { grade:"ม.2", topic:"IoT", prompt:"กระถางต้นไม้ส่งข้อความเมื่อดินแห้ง อุปกรณ์ใดควรทำหน้าที่ตรวจวัดความชื้นในดิน?", options:["เซนเซอร์ความชื้น","ลำโพง","จอภาพ","เราเตอร์เพียงอย่างเดียว"], answer:0, explanation:"เซนเซอร์วัดสภาพแวดล้อม เช่น ความชื้น แล้วส่งค่าที่วัดได้ให้ระบบนำไปใช้ตัดสินใจ" },
+      { grade:"ม.2", topic:"IoT", prompt:"ระบบรดน้ำต้นไม้อัตโนมัติตรวจพบว่าดินแห้ง แล้วเปิดวาล์วน้ำ อุปกรณ์ใดเป็นตัวกระทำ (actuator)?", options:["วาล์วไฟฟ้าที่เปิดปิดน้ำ","เซนเซอร์วัดความชื้น","ฐานข้อมูลเก็บชื่อผู้ใช้","หน้าจอแสดงเวลา"], answer:0, explanation:"Actuator เป็นอุปกรณ์ที่ลงมือเปลี่ยนสภาพแวดล้อม เช่น เปิดวาล์วหรือขยับมอเตอร์" },
+      { grade:"ม.2", topic:"IoT", prompt:"เทอร์โมมิเตอร์อัจฉริยะอ่านค่าสูงกว่าปรอทวัดอุณหภูมิที่เชื่อถือได้อยู่ 5 องศาทุกครั้ง ควรตรวจสอบสิ่งใด?", options:["การปรับเทียบ (calibration) ของเซนเซอร์","ชื่อเครือข่าย Wi-Fi","สีของหน้าจอ","จำนวนไฟล์ในโทรศัพท์"], answer:0, explanation:"ค่าที่คลาดเคลื่อนซ้ำในทิศทางเดิมอาจเกิดจากการปรับเทียบเซนเซอร์ไม่ถูกต้อง" },
+      { grade:"ม.2", topic:"IoT", prompt:"นาฬิกาอัจฉริยะเก็บข้อมูลการนอนและตำแหน่ง วิธีใดรอบคอบที่สุดก่อนเชื่อมบัญชีเข้ากับแอปใหม่?", options:["ตรวจสิทธิ์ที่แอปขอ อ่านนโยบายข้อมูล และให้เฉพาะสิทธิ์จำเป็น","ใช้รหัสผ่านเดียวกับทุกบัญชี","เปิดเผยข้อมูลสาธารณะทั้งหมด","อนุญาตให้แอปส่งข้อมูลต่อได้โดยไม่ตรวจ"], answer:0, explanation:"อุปกรณ์ IoT อาจเก็บข้อมูลส่วนตัว จึงควรตรวจการขอสิทธิ์และวิธีจัดการข้อมูลก่อนเชื่อมต่อ" },
+      { grade:"ม.2", topic:"ระบบป้อนกลับ", prompt:"เครื่องควบคุมอุณหภูมิเปิดเครื่องทำความเย็นเมื่ออุณหภูมิสูงกว่าค่าที่ตั้ง และปิดเมื่อเย็นพอ ระบบนี้ใช้แนวคิดใด?", options:["รับค่าจากเซนเซอร์แล้วปรับการทำงานตามผลที่วัดได้","ทำงานครั้งเดียวโดยไม่ตรวจผล","สุ่มเปิดปิดโดยไม่มีข้อมูล","ส่งข้อความให้ผู้ใช้เท่านั้น"], answer:0, explanation:"ระบบป้อนกลับใช้ผลการวัดกลับมาปรับการทำงาน ทำให้ควบคุมให้อยู่ใกล้ค่าที่ต้องการได้" },
+      { grade:"ม.3", topic:"การจัดการข้อมูล", prompt:"ตารางสำรวจมีช่องอายุว่างอยู่หลายรายการ ก่อนคำนวณค่าสถิติ ควรทำอะไร?", options:["ตรวจสอบว่าข้อมูลหายไปเพราะอะไร และกำหนดวิธีจัดการอย่างชัดเจน","ใส่เลข 0 ทุกช่องโดยไม่ตรวจ","ลบทั้งตารางทันที","เปลี่ยนชื่อคอลัมน์ให้เป็นคำว่าอายุใหม่"], answer:0, explanation:"ข้อมูลที่หายไปอาจมีความหมายต่างจากศูนย์ ต้องตรวจสอบและเลือกวิธีจัดการที่เหมาะก่อนวิเคราะห์" },
+      { grade:"ม.3", topic:"การนำเสนอข้อมูล", prompt:"ต้องการเปรียบเทียบจำนวนหนังสือที่ยืมใน 4 หมวดหมู่ แผนภูมิใดเหมาะที่สุด?", options:["แผนภูมิแท่ง","แผนที่อากาศ","แผนผังวงจรไฟฟ้า","ภาพถ่ายดาวเทียม"], answer:0, explanation:"แผนภูมิแท่งช่วยเปรียบเทียบค่าระหว่างหมวดหมู่ที่แยกจากกันได้ชัดเจน" },
+      { grade:"ม.3", topic:"การจัดการข้อมูล", prompt:"ตารางบันทึกอุณหภูมิมีหลายพันแถว ต้องการดูเฉพาะรายการที่อุณหภูมิสูงกว่า 30 องศาโดยไม่ลบข้อมูลอื่น ควรใช้เครื่องมือใด?", options:["ตัวกรอง (filter)","การรวมเซลล์","การเปลี่ยนแบบอักษร","การลบทั้งตาราง"], answer:0, explanation:"ตัวกรองช่วยแสดงเฉพาะแถวที่ตรงเงื่อนไข โดยไม่จำเป็นต้องลบข้อมูลที่ซ่อนอยู่ออก" },
+      { grade:"ม.3", topic:"สถิติและข้อมูล", prompt:"ค่าที่พบซ้ำบ่อยที่สุดในชุดข้อมูลเรียกว่าอะไร?", options:["ฐานนิยม","มัธยฐาน","พิสัย","ผลรวม"], answer:0, explanation:"ฐานนิยมคือค่าที่ปรากฏบ่อยที่สุดในชุดข้อมูล" },
+      { grade:"ม.3", topic:"สถิติและข้อมูล", prompt:"นักเรียนต้องการดูว่าชั่วโมงอ่านหนังสือสัมพันธ์กับคะแนนสอบหรือไม่ กราฟใดช่วยมองความสัมพันธ์ระหว่างค่าตัวเลขสองชุด?", options:["แผนภาพกระจาย","แผนภูมิแท่งของชื่อสี","แผนผังองค์กร","ตารางธาตุ"], answer:0, explanation:"แผนภาพกระจายแสดงคู่ข้อมูลเป็นจุด ทำให้สังเกตแนวโน้มความสัมพันธ์ของตัวแปรสองตัวได้" },
+      { grade:"ม.3", topic:"การคิดเชิงออกแบบ", prompt:"ทีมออกแบบแอปช่วยเพื่อนที่เดินทางมาโรงเรียนลำบาก คำถามสัมภาษณ์ใดช่วยเข้าใจประสบการณ์จริงโดยไม่ชี้นำ?", options:["“แอปแบบนี้ดีมากใช่ไหม?”","“เล่าให้ฟังหน่อยว่าการเดินทางมาโรงเรียนติดขัดตรงไหนบ้าง”","“คุณควรใช้รถเมล์ใช่หรือไม่?”","“อยากได้ปุ่มสีเขียวหรือสีแดงเท่านั้น?”"], answer:1, explanation:"คำถามปลายเปิดที่ไม่บอกคำตอบล่วงหน้าช่วยให้ผู้ใช้เล่าปัญหาและความต้องการด้วยคำของตนเอง" },
+      { grade:"ม.3", topic:"การคิดเชิงออกแบบ", prompt:"หลังสัมภาษณ์ผู้ใช้ ทีมพบว่าผู้สูงอายุสับสนกับตัวหนังสือเล็ก ขั้นตอนใดช่วยนิยามโจทย์ให้ยึดผู้ใช้เป็นศูนย์กลาง?", options:["ผู้สูงอายุต้องการวิธีอ่านข้อมูลบนหน้าจอได้ชัดเจนและง่ายขึ้น","ทีมต้องเพิ่มภาพเคลื่อนไหว","ต้องทำแอปให้มีทุกฟังก์ชัน","ผู้ใช้ทุกคนต้องเปลี่ยนโทรศัพท์"], answer:0, explanation:"โจทย์ที่ดีอธิบายผู้ใช้ ความต้องการ และเหตุผล โดยยังไม่รีบกำหนดวิธีแก้เพียงแบบเดียว" },
+      { grade:"ม.3", topic:"การคิดเชิงออกแบบ", prompt:"ระหว่างระดมความคิดเพื่อแก้ปัญหาขยะในโรงเรียน กติกาใดช่วยให้ได้แนวคิดหลากหลาย?", options:["วิจารณ์ทุกแนวคิดทันที","รับฟังและบันทึกแนวคิดหลายแบบก่อน แล้วค่อยเลือกมาปรับปรุง","ให้หัวหน้าคิดคนเดียว","เลือกแนวคิดแรกโดยห้ามแก้"], answer:1, explanation:"ช่วงสร้างแนวคิดควรเปิดรับหลายทางเลือกก่อน แล้วจึงคัดเลือกและพัฒนาต่อ" },
+      { grade:"ม.3", topic:"การสร้างต้นแบบ", prompt:"ต้นแบบแอปถูกสร้างขึ้นเพื่อให้ทีมตรวจสอบขั้นตอนหลักก่อนลงทุนพัฒนาจริง ควรเน้นสิ่งใดเป็นอันดับแรก?", options:["ทำให้ผู้ใช้ทดลองงานหลักและให้ข้อเสนอแนะได้ แม้หน้าตายังไม่สมบูรณ์","ใส่ภาพเคลื่อนไหวทุกหน้าให้ครบ","ทำระบบชำระเงินจริงให้พร้อมใช้งาน","ตกแต่งโลโก้ก่อนกำหนดวิธีใช้งาน"], answer:0, explanation:"ต้นแบบระยะแรกใช้ทดสอบแนวคิดและงานสำคัญ จึงไม่จำเป็นต้องขัดเกลารายละเอียดทุกส่วน" },
+      { grade:"ม.3", topic:"การทดสอบกับผู้ใช้", prompt:"ขณะทดสอบต้นแบบ ผู้ใช้หาปุ่มส่งไม่เจอ ผู้สังเกตควรทำอย่างไรเป็นอันดับแรก?", options:["จดสิ่งที่เกิดขึ้นและถามผู้ใช้ให้เล่าความคิด โดยไม่รีบเฉลย","กดปุ่มให้แทนทันทีโดยไม่บันทึก","บอกว่าผู้ใช้ทำผิด","ยุติโครงการและลบต้นแบบ"], answer:0, explanation:"การสังเกตและรับฟังระหว่างใช้งานจริงเปิดเผยจุดติดขัดที่ทีมอาจมองไม่เห็น" },
+      { grade:"ม.3", topic:"การปรับปรุงต้นแบบ", prompt:"ผู้ใช้ทดลองต้นแบบแล้วบอกว่าขั้นตอนสมัครยาวเกินไป ทีมควรทำอย่างไรต่อ?", options:["ปรับขั้นตอนตามหลักฐานแล้วทดสอบซ้ำ","ปฏิเสธคำแนะนำทั้งหมด","เพิ่มช่องกรอกข้อมูลอีก","สรุปว่าแอปสมบูรณ์แล้วโดยไม่แก้"], answer:0, explanation:"กระบวนการออกแบบเป็นวงรอบ นำข้อเสนอแนะมาปรับปรุงและทดสอบซ้ำได้" },
+      { grade:"ม.3", topic:"ลิขสิทธิ์และการอ้างอิง", prompt:"ต้องการใส่ภาพถ่ายจากเว็บไซต์ลงในโปสเตอร์งานโรงเรียน วิธีใดเหมาะสมที่สุด?", options:["ตรวจเงื่อนไขการใช้ ขออนุญาตเมื่อจำเป็น และระบุที่มา","นำภาพใดก็ได้เพราะค้นเจอในอินเทอร์เน็ต","ลบชื่อเจ้าของภาพออก","ขายโปสเตอร์โดยไม่แจ้งผู้สร้าง"], answer:0, explanation:"ภาพออนไลน์อาจมีเจ้าของลิขสิทธิ์ ต้องตรวจสิทธิการใช้และให้เครดิตตามเงื่อนไข" },
+      { grade:"ม.3", topic:"ลิขสิทธิ์และการอ้างอิง", prompt:"นักเรียนแต่งเพลงเองแต่ยังไม่ได้เผยแพร่ลงอินเทอร์เน็ต ใครเป็นผู้สร้างสรรค์ผลงานนั้น?", options:["นักเรียนผู้แต่งเพลง","เว็บไซต์เพลงที่ยังไม่เคยเห็นผลงาน","คนแรกที่ค้นหาเพลงเจอ","ไม่มีผู้สร้างจนกว่าจะเผยแพร่"], answer:0, explanation:"ผู้ที่สร้างผลงานต้นฉบับเป็นผู้สร้างสรรค์ แม้ยังไม่ได้เผยแพร่ผลงานต่อสาธารณะ" },
+      { grade:"ม.3", topic:"ลิขสิทธิ์และการอ้างอิง", prompt:"นักเรียนสรุปความคิดจากบทความด้วยถ้อยคำของตนเองในรายงาน ควรทำอย่างไรเพื่อให้ผู้อ่านตรวจสอบแหล่งข้อมูลได้?", options:["อ้างอิงบทความต้นทาง","อ้างว่าเป็นข้อมูลที่คิดเองทั้งหมด","ไม่ใส่ชื่อเรื่องเพราะเขียนใหม่","เปลี่ยนตัวอักษรเป็นสีอื่น"], answer:0, explanation:"แม้เรียบเรียงใหม่ แนวคิดหรือข้อมูลที่นำมาจากผู้อื่นก็ควรอ้างอิงแหล่งที่มา" },
+      { grade:"ม.3", topic:"มารยาทดิจิทัล", prompt:"มีเพื่อนนำภาพของนักเรียนไปล้อเลียนในกลุ่มแชต ขั้นตอนใดควรทำก่อนเพื่อขอความช่วยเหลือได้อย่างเหมาะสม?", options:["เก็บหลักฐานที่เกี่ยวข้อง แล้วบอกผู้ใหญ่หรือครูที่ไว้ใจ","ตอบโต้ด้วยการเผยข้อมูลส่วนตัวของเพื่อน","ส่งภาพต่อให้คนอื่นหัวเราะ","ลบหลักฐานทั้งหมดและไม่บอกใคร"], answer:0, explanation:"เก็บหลักฐานอย่างปลอดภัยและแจ้งผู้ใหญ่ที่ไว้ใจช่วยจัดการ หลีกเลี่ยงการตอบโต้หรือขยายการเผยแพร่" },
+      { grade:"ม.3", topic:"รู้เท่าทันสื่อ", prompt:"มีโพสต์อ้างว่าโรงเรียนหยุดพรุ่งนี้ แต่ไม่บอกแหล่งข่าว ควรตรวจสอบอย่างไรก่อนแชร์?", options:["ตรวจประกาศจากช่องทางทางการหรือสอบถามโรงเรียน","ดูจำนวนคนกดถูกใจอย่างเดียว","แชร์ก่อนแล้วค่อยตรวจ","เชื่อเพราะมีภาพประกอบ"], answer:0, explanation:"ข้อมูลสำคัญควรตรวจสอบกับแหล่งต้นทางที่น่าเชื่อถือก่อนส่งต่อ" },
+      { grade:"ม.3", topic:"ร่องรอยดิจิทัล", prompt:"โพสต์รูปบัตรนักเรียนลงสาธารณะอาจมีความเสี่ยงใด?", options:["ผู้อื่นนำข้อมูลชื่อหรือเลขประจำตัวไปใช้โดยไม่เหมาะสม","โทรศัพท์จะมีพื้นที่เพิ่มขึ้น","ภาพจะหายไปจากอินเทอร์เน็ตทันที","ไม่มีความเสี่ยงเพราะเป็นเพียงรูป"], answer:0, explanation:"ข้อมูลระบุตัวบุคคลอาจถูกบันทึก คัดลอก หรือใช้ต่อได้ จึงควรหลีกเลี่ยงการเผยแพร่โดยไม่จำเป็น" },
+      { grade:"ม.3", topic:"ความปลอดภัยบัญชี", prompt:"มีผู้โทรอ้างว่าเป็นเจ้าหน้าที่และขอรหัส OTP ที่เพิ่งส่งเข้ามือถือ ควรทำอย่างไร?", options:["บอกรหัสเพื่อให้ตรวจสอบได้เร็ว","ไม่บอกรหัสและติดต่อหน่วยงานผ่านช่องทางทางการด้วยตนเอง","ส่งภาพหน้าจอ OTP ให้ผู้โทร","เปลี่ยนชื่อบัญชีแล้วบอก OTP"], answer:1, explanation:"OTP ใช้ยืนยันการเข้าถึงบัญชี ผู้ไม่หวังดีอาจนำไปยึดบัญชีได้ หน่วยงานที่เชื่อถือได้ไม่ควรขอรหัสนี้" },
+      { grade:"ม.3", topic:"ความปลอดภัยบัญชี", prompt:"โทรศัพท์แจ้งเตือนว่ามีคำขออนุมัติเข้าสู่ระบบที่เจ้าของไม่ได้เริ่ม ควรทำอย่างไร?", options:["ปฏิเสธคำขอ แล้วเปลี่ยนรหัสผ่านผ่านแอปหรือเว็บไซต์ทางการ","อนุมัติทุกคำขอเพื่อให้แจ้งเตือนหาย","ส่งรหัสยืนยันให้ผู้ที่ติดต่อมา","ปิดการแจ้งเตือนความปลอดภัยถาวร"], answer:0, explanation:"คำขอที่ไม่ได้เริ่มเองอาจหมายถึงมีผู้อื่นพยายามเข้าบัญชี ควรปฏิเสธและตรวจสอบบัญชีผ่านช่องทางทางการ" },
+      { grade:"ม.3", topic:"ความเป็นส่วนตัวของข้อมูล", prompt:"ทีมทำรายงานจำนวนผู้เข้าห้องสมุด ต้องเผยแพร่จำนวนคนต่อวัน แต่ไม่จำเป็นต้องบอกว่าใครมา วิธีใดลดการเปิดเผยข้อมูลส่วนบุคคล?", options:["เผยแพร่ยอดรวมโดยไม่แสดงชื่อหรือรหัสสมาชิก","แนบรายชื่อผู้ใช้ทุกคน","เผยแพร่หมายเลขโทรศัพท์แทนชื่อ","เปิดฐานข้อมูลให้ทุกคนแก้ไข"], answer:0, explanation:"การสรุปเป็นยอดรวมที่ไม่ระบุตัวบุคคลช่วยตอบโจทย์รายงานโดยเปิดเผยข้อมูลเท่าที่จำเป็น" },
+      { grade:"ม.3", topic:"อคติของข้อมูล", prompt:"แบบสำรวจความพึงพอใจโรงอาหารถามเฉพาะนักเรียนที่กำลังกินอาหารในโรงอาหาร ผลอาจมีปัญหาใด?", options:["กลุ่มที่ไม่มาใช้โรงอาหารไม่มีโอกาสตอบ ทำให้ผลไม่แทนทุกคน","ข้อมูลมีจำนวนมากเกินไปเสมอ","คำตอบทุกข้อเป็นความจริงอัตโนมัติ","ไม่มีทางนำผลไปใช้"], answer:0, explanation:"การเลือกกลุ่มตัวอย่างเฉพาะผู้ใช้บริการอาจทำให้มุมมองของคนที่ไม่ใช้บริการหายไป เกิดอคติในการสำรวจ" },
+      { grade:"ม.3", topic:"การตีความข้อมูล", prompt:"ข้อมูลแสดงว่านักเรียนที่พกขวดน้ำได้คะแนนสุขภาพสูงกว่า ข้อสรุปใดเหมาะสมที่สุด?", options:["ยังสรุปไม่ได้ว่าการพกขวดน้ำเป็นสาเหตุ ต้องพิจารณาปัจจัยอื่นและออกแบบการศึกษาเพิ่ม","ขวดน้ำทำให้ทุกคนสุขภาพดีแน่นอน","ข้อมูลสองอย่างไม่มีความเกี่ยวข้องได้เลย","ควรยกเลิกการเก็บข้อมูล"], answer:0, explanation:"การพบความสัมพันธ์ระหว่างข้อมูลยังไม่ยืนยันเหตุและผล อาจมีปัจจัยอื่นร่วมด้วย" },
+      { grade:"ม.3", topic:"การนำเสนอข้อมูล", prompt:"กราฟแท่งเปรียบเทียบคะแนนสองห้องเริ่มแกนตั้งที่ 78 แทนที่จะเริ่มที่ 0 ทำให้แท่งดูต่างกันมาก สิ่งใดควรทำ?", options:["แจ้งช่วงแกนให้ชัดและเลือกสเกลที่ไม่ทำให้เข้าใจความต่างเกินจริง","ซ่อนตัวเลขแกนทั้งหมด","ขยายแท่งให้ต่างกันยิ่งกว่าเดิม","เปลี่ยนชื่อห้องเรียน"], answer:0, explanation:"การตัดแกนโดยไม่ชี้แจงอาจทำให้ความแตกต่างดูใหญ่เกินจริง ควรแสดงสเกลอย่างโปร่งใส" },
+      { grade:"ม.3", topic:"การแทนข้อมูล", prompt:"ในระบบสี RGB ซึ่งเรียงค่าช่องสีแดง เขียว น้ำเงิน พิกเซล `(0, 0, 255)` แทนสีใด?", options:["น้ำเงิน","แดง","เขียว","ขาว"], answer:0, explanation:"ช่องสีแดงและเขียวเป็น 0 ส่วนช่องสีน้ำเงินเป็น 255 จึงแสดงสีน้ำเงินเข้ม" },
+      { grade:"ม.3", topic:"การจัดเก็บและซิงก์ข้อมูล", prompt:"ไฟล์ที่ซิงก์กับคลาวด์ถูกลบโดยไม่ตั้งใจ การซิงก์เพียงอย่างเดียวรับประกันว่าจะกู้คืนได้เสมอหรือไม่?", options:["ไม่เสมอไป ควรตรวจถังขยะหรือประวัติเวอร์ชัน และมีข้อมูลสำรองแยกตามความสำคัญ","รับประกันได้ทุกกรณีโดยไม่ต้องตั้งค่า","ใช่ เพราะคลาวด์ไม่มีวันลบไฟล์","ไม่ต้องสำรองข้อมูลอีกเลย"], answer:0, explanation:"การซิงก์อาจส่งการลบไปยังอุปกรณ์อื่นด้วย จึงควรตรวจวิธีกู้คืนและมีสำเนาสำรองที่เหมาะสม" },
+      { grade:"ม.3", topic:"อัลกอริทึม", prompt:"ต้องหาเลขประจำตัวนักเรียนในรายชื่อที่ยังไม่ได้เรียงลำดับ วิธีพื้นฐานใดรับประกันว่าจะพบถ้ามีเลขนั้นอยู่?", options:["ตรวจสมาชิกทีละรายการจนพบหรือครบทุกคน","ดูเฉพาะรายการแรก","สุ่มเดาเลขหนึ่งครั้ง","ตรวจเฉพาะรายการสุดท้าย"], answer:0, explanation:"การค้นหาแบบไล่ตรวจทีละรายการทำได้แม้ข้อมูลยังไม่เรียง และจบเมื่อพบหรือหมดรายการ" },
+      { grade:"ม.3", topic:"การคิดเชิงนามธรรม", prompt:"แผนที่รถรับส่งนักเรียนไม่จำเป็นต้องแสดงสีเสื้อของผู้โดยสาร แต่ควรแสดงอะไรเพื่อช่วยวางเส้นทาง?", options:["ถนน จุดรับส่ง และตำแหน่งที่เกี่ยวข้อง","ภาพทุกสิ่งในแต่ละบ้าน","ชื่อเล่นของคนขับทุกคน","รายละเอียดสีของรถทุกคันในเมือง"], answer:0, explanation:"การคิดเชิงนามธรรมเลือกเก็บเฉพาะรายละเอียดที่จำเป็นต่อปัญหา เช่น ถนนและจุดรับส่ง" },
+      { grade:"ม.3", topic:"การตรวจสอบข้อมูล", prompt:"โปรแกรมรับจำนวนอุณหภูมิที่ต้องมากกว่า 0 หากผู้ใช้ป้อน 0 ควรทำอย่างไรเพื่อให้ได้ข้อมูลที่ถูกต้อง?", options:["แจ้งเตือนและขอให้ป้อนใหม่จนกว่าจะมากกว่า 0","บันทึก 0 เป็นค่าที่ถูกต้องทันที","คูณ 0 ด้วย 10","ปิดโปรแกรมโดยไม่แจ้งเหตุผล"], answer:0, explanation:"การตรวจสอบข้อมูลขาเข้าช่วยป้องกันค่าที่ไม่ตรงเงื่อนไข และควรให้ผู้ใช้แก้ไขได้" },
+      { grade:"ม.3", topic:"การแก้ข้อผิดพลาด", prompt:"โปรแกรมต้องการแสดงสมาชิกครบทั้ง 4 ตัวในลิสต์ แต่ใช้ `range(1, len(items))` แล้วตัวแรกหายไป ควรแก้อย่างไร?", options:["ใช้ `range(0, len(items))` หรือวนผ่านสมาชิกโดยตรง","ใช้ `range(4, 1)`","ลบสมาชิกตัวสุดท้าย","เปลี่ยนชื่อลิสต์เป็น range"], answer:0, explanation:"ดัชนีตัวแรกของลิสต์คือ 0 และ `range` ไม่รวมค่าหยุด จึงควรเริ่มที่ 0 และหยุดที่ความยาวลิสต์" },
+      { grade:"ม.3", topic:"ตัวดำเนินการ Python", prompt:"ต้องตรวจว่า `number` เป็นจำนวนคู่หรือไม่ เงื่อนไขใดเหมาะสม?", options:["`number % 2 == 0`","`number / 2 == 1`","`number + 2 == 0`","`number // 2 == 0`"], answer:0, explanation:"จำนวนคู่หารด้วย 2 แล้วเหลือเศษ 0 จึงตรวจด้วยตัวดำเนินการเศษเหลือ `%`" },
+      { grade:"ม.3", topic:"ตรรกะ Boolean", prompt:"นักเรียนจะเข้าใช้เครื่องได้ถ้าอยู่ในช่วงพักและไม่ได้ถูกระงับสิทธิ์ ตัวแปร `blocked` เป็น True เมื่อถูกระงับ เงื่อนไขใดถูกต้อง?", options:["`during_break and not blocked`","`during_break or blocked`","`not during_break and blocked`","`during_break == blocked`"], answer:0, explanation:"ต้องอยู่ในช่วงพักพร้อมกับไม่ถูกระงับ จึงใช้ `and` เชื่อมเงื่อนไขและ `not` กลับค่าของ blocked" },
+      { grade:"ม.3", topic:"การออกแบบเพื่อทุกคน", prompt:"วิดีโอสอนมีเสียงบรรยาย แต่ผู้ชมบางคนฟังเสียงไม่ได้ วิธีใดช่วยให้เข้าถึงเนื้อหาได้มากขึ้น?", options:["เพิ่มคำบรรยายข้อความที่ตรงกับเสียงพูด","ลดขนาดตัวอักษร","ปิดภาพทั้งหมด","ทำให้ปุ่มเล่นซ่อนอยู่"], answer:0, explanation:"คำบรรยายช่วยผู้ชมที่ไม่ได้ยินเสียงหรืออยู่ในสภาพแวดล้อมที่เปิดเสียงไม่ได้ให้ติดตามเนื้อหา" },
+      { grade:"ม.3", topic:"การออกแบบเพื่อทุกคน", prompt:"ไอคอนบนแอปใช้สีแดงกับสีเขียวเป็นสัญญาณเดียวว่า “ผิด/ถูก” วิธีใดช่วยผู้ใช้ที่แยกสีได้ยาก?", options:["เพิ่มข้อความหรือสัญลักษณ์ประกอบสี","ทำให้สองสีใกล้เคียงกันกว่าเดิม","ลบคำแนะนำออก","ใช้สีมากขึ้นโดยไม่บอกความหมาย"], answer:0, explanation:"ไม่ควรใช้สีเป็นสัญญาณเพียงอย่างเดียว การเพิ่มข้อความหรือรูปทรงช่วยให้ข้อมูลเข้าใจได้หลายรูปแบบ" },
+      { grade:"ม.3", topic:"การทำงานร่วมกัน", prompt:"ทีมเขียนโปรแกรมหลายคนแก้ไฟล์เดียวกัน วิธีใดช่วยลดการทับงานและทำให้ย้อนดูการเปลี่ยนแปลงได้?", options:["ใช้ระบบควบคุมเวอร์ชันและตกลงขั้นตอนการรวมงาน","ส่งไฟล์ชื่อ final ให้กันซ้ำ ๆ โดยไม่บอกสิ่งที่แก้","ลบประวัติทุกครั้งที่แก้","ให้ทุกคนแก้บรรทัดเดียวพร้อมกัน"], answer:0, explanation:"ระบบควบคุมเวอร์ชันช่วยบันทึกการเปลี่ยนแปลงและประสานงานเมื่อหลายคนทำงานร่วมกัน" },
+      { grade:"ม.3", topic:"การประเมินเทคโนโลยี", prompt:"โรงเรียนเลือกติดตั้งกล้องอัจฉริยะในพื้นที่ส่วนกลาง ควรพิจารณาเรื่องใดควบคู่กับประโยชน์ด้านความปลอดภัย?", options:["ความเป็นส่วนตัว การจำกัดผู้เข้าถึง และระยะเวลาเก็บภาพ","สีของสายไฟอย่างเดียว","จำนวนเกมในเครื่องบันทึก","ความเร็วพิมพ์ของผู้ดูแล"], answer:0, explanation:"เทคโนโลยีควรประเมินทั้งประโยชน์และผลกระทบ พร้อมกำหนดการเข้าถึงและเก็บข้อมูลอย่างเหมาะสม" },
+    ];
+
+    const TOTAL_SECONDS = 40 * 60;
+    const STORAGE_KEY = "computing-exam-100-v1";
+    const LETTERS = ["ก", "ข", "ค", "ง"];
+    const startScreen = document.querySelector("#start-screen");
+    const examScreen = document.querySelector("#exam-screen");
+    const resultScreen = document.querySelector("#result-screen");
+    const questionNav = document.querySelector("#question-nav");
+    let currentIndex = 0;
+    let answers = Array(questions.length).fill(null);
+    let flagged = Array(questions.length).fill(false);
+    let endTime = null;
+    let timerId = null;
+    let completed = false;
+    let resumeAvailable = false;
+
+    const saveState = () => {
+      if (completed || !endTime) return;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, endTime, currentIndex, answers, flagged }));
+    };
+    const clearState = () => localStorage.removeItem(STORAGE_KEY);
+    const renderMap = () => {
+      questionNav.replaceChildren();
+      questions.forEach((question, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = String(index + 1);
+        button.setAttribute("aria-label", `ข้อ ${index + 1}${answers[index] === null ? " ยังไม่ได้ตอบ" : " ตอบแล้ว"}${flagged[index] ? " ทำเครื่องหมายไว้" : ""}`);
+        if (answers[index] !== null) button.classList.add("answered");
+        if (flagged[index]) button.classList.add("flagged");
+        if (index === currentIndex) button.classList.add("current");
+        button.addEventListener("click", () => { currentIndex = index; renderQuestion(); saveState(); });
+        questionNav.append(button);
+      });
+    };
+    const renderProgress = () => {
+      const answered = answers.filter((answer) => answer !== null).length;
+      document.querySelector("#answered-count").textContent = `ตอบแล้ว ${answered} จาก ${questions.length} ข้อ`;
+      document.querySelector("#progress-fill").style.width = `${answered / questions.length * 100}%`;
+      document.querySelector("#question-count").textContent = `ข้อ ${currentIndex + 1} / ${questions.length}`;
+    };
+    const renderQuestion = () => {
+      const question = questions[currentIndex];
+      document.querySelector("#question-grade").textContent = question.grade;
+      document.querySelector("#question-topic").textContent = question.topic;
+      document.querySelector("#question-prompt").textContent = question.prompt;
+      const choices = document.querySelector("#choices");
+      choices.replaceChildren();
+      question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "choice";
+        button.setAttribute("aria-pressed", String(answers[currentIndex] === index));
+        const letter = document.createElement("span");
+        letter.className = "choice-letter";
+        letter.textContent = LETTERS[index];
+        const text = document.createElement("span");
+        text.textContent = option;
+        button.append(letter, text);
+        button.addEventListener("click", () => {
+          answers[currentIndex] = index;
+          renderQuestion();
+          saveState();
+        });
+        choices.append(button);
+      });
+      document.querySelector("#previous-button").disabled = currentIndex === 0;
+      document.querySelector("#next-button").textContent = currentIndex === questions.length - 1 ? "ไปข้อแรก ↺" : "ข้อต่อไป →";
+      document.querySelector("#flag-button").textContent = flagged[currentIndex] ? "ยกเลิกเครื่องหมาย" : "ทำเครื่องหมายไว้";
+      renderProgress();
+      renderMap();
+    };
+    const updateTimer = () => {
+      const remaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+      const minutes = Math.floor(remaining / 60).toString().padStart(2, "0");
+      const seconds = (remaining % 60).toString().padStart(2, "0");
+      const timer = document.querySelector("#timer");
+      timer.textContent = `${minutes}:${seconds}`;
+      timer.classList.toggle("warning", remaining <= 5 * 60);
+      if (remaining === 0) finishExam("หมดเวลาแล้ว ระบบส่งคำตอบที่บันทึกไว้โดยอัตโนมัติ");
+    };
+    const finishExam = (reason) => {
+      if (completed) return;
+      completed = true;
+      clearInterval(timerId);
+      clearState();
+      startScreen.classList.add("hidden");
+      examScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      const correct = questions.reduce((count, question, index) => count + (answers[index] === question.answer ? 1 : 0), 0);
+      const unanswered = answers.filter((answer) => answer === null).length;
+      const wrong = questions.length - correct - unanswered;
+      const percent = Math.round(correct / questions.length * 100);
+      document.querySelector("#score-percent").textContent = `${percent}%`;
+      document.querySelector("#correct-total").textContent = String(correct);
+      document.querySelector("#wrong-total").textContent = String(wrong);
+      document.querySelector("#blank-total").textContent = String(unanswered);
+      document.querySelector("#result-title").textContent = percent >= 80 ? "ยอดเยี่ยม!" : percent >= 50 ? "ทำได้ดี ลองทบทวนเพิ่มอีกนิด" : "ทบทวนบทเรียนแล้วลองใหม่ได้";
+      document.querySelector("#result-reason").textContent = `${reason} · ได้ ${correct} จาก ${questions.length} คะแนน (${percent}%)`;
+      renderTopicResults();
+      renderReview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    const renderTopicResults = () => {
+      const groups = new Map();
+      questions.forEach((question, index) => {
+        if (!groups.has(question.topic)) groups.set(question.topic, { total: 0, correct: 0 });
+        const group = groups.get(question.topic);
+        group.total += 1;
+        if (answers[index] === question.answer) group.correct += 1;
+      });
+      const container = document.querySelector("#topic-results");
+      container.replaceChildren();
+      groups.forEach((group, topic) => {
+        const row = document.createElement("div");
+        row.className = "topic-result";
+        const label = document.createElement("span");
+        label.textContent = topic;
+        const track = document.createElement("span");
+        track.className = "topic-track";
+        const fill = document.createElement("span");
+        fill.className = "topic-fill";
+        fill.style.display = "block";
+        fill.style.width = `${group.correct / group.total * 100}%`;
+        track.append(fill);
+        const score = document.createElement("strong");
+        score.textContent = `${group.correct}/${group.total}`;
+        row.append(label, track, score);
+        container.append(row);
+      });
+    };
+    const renderReview = () => {
+      const container = document.querySelector("#answer-review");
+      container.replaceChildren();
+      questions.forEach((question, index) => {
+        const item = document.createElement("article");
+        item.className = "review-item";
+        const title = document.createElement("h3");
+        title.textContent = `ข้อ ${index + 1} · ${question.topic}`;
+        const prompt = document.createElement("p");
+        prompt.textContent = question.prompt;
+        const selected = answers[index];
+        const answer = document.createElement("p");
+        answer.className = selected === question.answer ? "correct-text" : "wrong-text";
+        answer.textContent = selected === null ? "ไม่ได้ตอบ" : `คำตอบของคุณ: ${LETTERS[selected]}. ${question.options[selected]}${selected === question.answer ? " · ถูกต้อง" : " · ยังไม่ถูก"}`;
+        const correct = document.createElement("p");
+        correct.className = "correct-text";
+        correct.textContent = `คำตอบ: ${LETTERS[question.answer]}. ${question.options[question.answer]}`;
+        const why = document.createElement("p");
+        why.textContent = question.explanation;
+        item.append(title, prompt, answer, correct, why);
+        container.append(item);
+      });
+    };
+    const beginExam = (resume = false) => {
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      examScreen.classList.remove("hidden");
+      if (!resume) {
+        answers = Array(questions.length).fill(null);
+        flagged = Array(questions.length).fill(false);
+        currentIndex = 0;
+        endTime = Date.now() + TOTAL_SECONDS * 1000;
+      }
+      completed = false;
+      renderQuestion();
+      updateTimer();
+      if (completed) return;
+      timerId = window.setInterval(updateTimer, 1000);
+      saveState();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    document.querySelector("#start-button").addEventListener("click", () => {
+      const resume = resumeAvailable;
+      resumeAvailable = false;
+      beginExam(resume);
+    });
+    document.querySelector("#previous-button").addEventListener("click", () => {
+      currentIndex = Math.max(0, currentIndex - 1);
+      renderQuestion();
+      saveState();
+    });
+    document.querySelector("#next-button").addEventListener("click", () => {
+      currentIndex = currentIndex === questions.length - 1 ? 0 : currentIndex + 1;
+      renderQuestion();
+      saveState();
+    });
+    document.querySelector("#flag-button").addEventListener("click", () => {
+      flagged[currentIndex] = !flagged[currentIndex];
+      renderQuestion();
+      saveState();
+    });
+    document.querySelector("#submit-button").addEventListener("click", () => {
+      const unanswered = answers.filter((answer) => answer === null).length;
+      const message = unanswered ? `ยังไม่ได้ตอบ ${unanswered} ข้อ ต้องการส่งคำตอบตอนนี้หรือไม่?` : "ต้องการส่งคำตอบและดูคะแนนตอนนี้หรือไม่?";
+      if (window.confirm(message)) finishExam("ส่งคำตอบด้วยตนเอง");
+    });
+    document.querySelector("#restart-button").addEventListener("click", () => {
+      completed = false;
+      resultScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    if (questions.length !== 100) {
+      document.querySelector("#start-button").disabled = true;
+      document.querySelector("#start-button").textContent = "กำลังเตรียมข้อสอบ";
+      console.error(`Expected 100 questions, found ${questions.length}`);
+    } else {
+      let saved = null;
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      } catch (error) {
+        console.error("Could not read the saved exam state.", error);
+        clearState();
+      }
+      if (saved && saved.version === 1 && Array.isArray(saved.answers) && saved.answers.length === questions.length && saved.answers.every((answer) => answer === null || Number.isInteger(answer) && answer >= 0 && answer < 4) && Array.isArray(saved.flagged) && saved.flagged.length === questions.length && saved.flagged.every((flag) => typeof flag === "boolean") && Number.isFinite(saved.endTime)) {
+        answers = saved.answers.map((answer) => Number.isInteger(answer) && answer >= 0 && answer < 4 ? answer : null);
+        flagged = saved.flagged;
+        currentIndex = Number.isInteger(saved.currentIndex) ? Math.min(Math.max(saved.currentIndex, 0), questions.length - 1) : 0;
+        endTime = saved.endTime;
+        if (endTime <= Date.now()) {
+          beginExam(true);
+          finishExam("หมดเวลาแล้ว ระบบส่งคำตอบที่บันทึกไว้โดยอัตโนมัติ");
+        } else {
+          resumeAvailable = true;
+          document.querySelector("#start-button").textContent = "ทำต่อจากที่บันทึกไว้";
+        }
+      } else if (saved !== null) {
+        console.error("The saved exam state is invalid and has been discarded.");
+        clearState();
+      }
+    }
+  </script>
+</body>
+</html>
